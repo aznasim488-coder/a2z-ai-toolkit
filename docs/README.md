@@ -1,6 +1,6 @@
 # A2Z Ai Toolkit — Documentation
 
-[← Project overview](../README.md) · [Security](../SECURITY.md) · [GitHub Releases](https://github.com/hoangsvit/google-ai/releases)
+[← Project overview](../README.md) · [Security](../SECURITY.md) · [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases)
 
 This is the **version-controlled documentation hub** for the Windows, macOS and Linux toolkit. Start with the platform guide, then follow only the instructions relevant to your goal. The main README retains the original full user guide format, including platform installation and detailed usage.
 
@@ -36,7 +36,7 @@ Automated checks use mocks for billing on every platform. Real Mac/MuMu checkout
 | Check the original author's steps and legacy shortcuts | [Historical stage reference](ORIGINAL-STEPS.md) · [Author notes](AUTHOR-NOTES.md) |
 | Verify a Windows release on actual hardware | [Manual Windows smoke test](WINDOWS-SMOKE-TEST.md) |
 | Review files, branch policy and authorship | [Project structure & credits](PROJECT.md) |
-| Review release changes | [Release notes: v1.0.1](releases/v1.0.1.md) · [All releases](https://github.com/hoangsvit/google-ai/releases) |
+| Review release changes | [Release notes: v1.0.1](releases/v1.0.1.md) · [All releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases) |
 
 ## Detailed guides in other languages
 
@@ -55,6 +55,6 @@ Translations are maintained on a best-effort basis. For the latest technical beh
 
 ## Getting help and contributing
 
-[Report an issue](https://github.com/hoangsvit/google-ai/issues) · [Contributing](../CONTRIBUTING.md) · [AI agent development instructions](../AGENTS.md) · [Disclaimer](../DISCLAIMER.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md)
+[Report an issue](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues) · [Contributing](../CONTRIBUTING.md) · [AI agent development instructions](../AGENTS.md) · [Disclaimer](../DISCLAIMER.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md)
 
 Work on the `dev` branch first; changes are promoted to `main` and published only after review. Automated checks do not validate real Google Play purchases.

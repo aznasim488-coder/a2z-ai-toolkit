@@ -1,6 +1,6 @@
 # A2Z Ai Toolkit — 日本語
 
-<!-- Source README.md git-blob: 973eb5257dd3f998d4d9bdb5734664c7d52b5c07 -->
+<!-- Source README.md git-blob: c90170a6b78d8571d1004f4b037e6a80370c0c39 -->
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Bahasa Indonesia](README.id.md) · [Filipino](README.fil.md) · [Русский](README.ru.md)
 
@@ -33,7 +33,7 @@ git pull --ff-only
 | --- | --- | --- |
 | `.\run-all.ps1` | `sh run-macos.sh` | `sh run-linux.sh` |
 
-**Settings** では、開発ブランチは GitHub の dev と、それ以外の Git 作業コピーは main と比較します。タグ付きリリースの ZIP は最新の安定版と比較します。ZIP から導入した場合は、新しいリリースを別のフォルダーに展開してください。 [GitHub Releases](https://github.com/hoangsvit/google-ai/releases)
+**Settings** では、開発ブランチは GitHub の dev と、それ以外の Git 作業コピーは main と比較します。タグ付きリリースの ZIP は最新の安定版と比較します。ZIP から導入した場合は、新しいリリースを別のフォルダーに展開してください。 [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases)
 
 ## 免責事項
 
@@ -76,8 +76,8 @@ git pull --ff-only
 PowerShell で次を実行します。
 
 ```powershell
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 .\run-all.ps1
 ```
 
@@ -93,13 +93,13 @@ adb devices
 
 ### 最新版で動かない場合は、公開済みのリリースを試す
 
-最新のソースコードの実行でエラーが起きたら、[GitHub Releases](https://github.com/hoangsvit/google-ai/releases) の**公開済みリリース**を試せます。リリースノートを読み、Windows 向けの添付ファイルがあればダウンロードしてください。GitHub が自動生成する **Source code (zip)** しかない場合は ZIP をダウンロードして展開し、展開先で PowerShell を開いて次を実行します。
+最新のソースコードの実行でエラーが起きたら、[GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases) の**公開済みリリース**を試せます。リリースノートを読み、Windows 向けの添付ファイルがあればダウンロードしてください。GitHub が自動生成する **Source code (zip)** しかない場合は ZIP をダウンロードして展開し、展開先で PowerShell を開いて次を実行します。
 
 ```powershell
 .\run-all.ps1
 ```
 
-**Source code (zip) はビルド済み `.exe` やインストーラーではありません。** 現在の作業フォルダーを上書きせず、**別のフォルダー**に保存してください。古いリリースには最近の修正が含まれない場合があります。Windows、Python、MuMuPlayer、ADB/Frida および決済に関する注意事項は変わりません。解決しない場合は[トラブルシューティング](docs/DETAILED-GUIDE.md)や [Issues](https://github.com/hoangsvit/google-ai/issues) を参照してください。
+**Source code (zip) はビルド済み `.exe` やインストーラーではありません。** 現在の作業フォルダーを上書きせず、**別のフォルダー**に保存してください。古いリリースには最近の修正が含まれない場合があります。Windows、Python、MuMuPlayer、ADB/Frida および決済に関する注意事項は変わりません。解決しない場合は[トラブルシューティング](docs/DETAILED-GUIDE.md)や [Issues](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues) を参照してください。
 
 ## macOS — インストールと起動
 
@@ -108,8 +108,8 @@ macOS では **Git**、**Python 3.10+**、**Android SDK Platform-Tools (ADB)** �
 **Terminal** で実行：
 
 ```sh
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 adb devices
 sh run-macos.sh
 ```
@@ -121,8 +121,8 @@ sh run-macos.sh
 Ubuntu x86_64 では Git、`venv` と `pip` が使える Python 3.10 以降、Android SDK Platform-Tools を用意します。`adb` を `PATH` に追加するか、実行ファイルを `ADB_PATH` で指定してください。Google Play ストアと Google One が入った root 化済みの Android 端末を USB で接続します。USB デバッグを有効にし、端末のロックを解除して接続を許可します。ADB に `device` と表示される端末が 1 台であることを確認してください。
 
 ```sh
-git clone --branch main --single-branch https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone --branch main --single-branch https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 "${ADB_PATH:-adb}" devices
 sh run-linux.sh
 ```
@@ -175,7 +175,7 @@ Windows で **Check Device & Offers** を実行すると ADB を探し、必要�
 
 どちらのタブも、利用資格、無料での登録、返金を保証するものではありません。Ultra ワンショット一括フローと Pro の手順は、実際の Windows・macOS・Linux 端末や本番の Google Play ではまだ検証されていません。
 
-**Settings** では端末とオファーを、**Ultra** / **Pro** ではオファー照会や契約確認を行います。**Ultra** で **Legacy steps  +** を開いた際の進捗欄では実行中のステップが強調され、Google Play で結果を確認した後に **Verified** が表示されます。ツール名の横には、使用中のリリースのバージョンか短いコミット ID が表示されます。リリースのバージョンは [GitHub Releases](https://github.com/hoangsvit/google-ai/releases) と比較できます。上部には現地の日付と時刻、UTC との時差も表示されます。下部の左側には **Debug**、**Run**、**Quit** が並びます。右側の **Support** には、Telegram のお知らせ用リンク **Announcements** と会話グループ用リンク **Group Chat** があります。
+**Settings** では端末とオファーを、**Ultra** / **Pro** ではオファー照会や契約確認を行います。**Ultra** で **Legacy steps  +** を開いた際の進捗欄では実行中のステップが強調され、Google Play で結果を確認した後に **Verified** が表示されます。ツール名の横には、使用中のリリースのバージョンか短いコミット ID が表示されます。リリースのバージョンは [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases) と比較できます。上部には現地の日付と時刻、UTC との時差も表示されます。下部の左側には **Debug**、**Run**、**Quit** が並びます。右側の **Support** には、Telegram のお知らせ用リンク **Announcements** と会話グループ用リンク **Group Chat** があります。
 
 **Ultra** タブでは、既定でドロップダウンから `Ultra 30 TB · g1.ai.pro` または `Ultra 20 TB · g1.20tb.v2` を選んで **Run this step** を押します（[Ultra 一括チェックアウト案内](docs/ultra-bundle-checkout.md)）。従来の 3 段階 Plan A を使う場合は **Legacy steps  +** を展開し、Step 1、2、3 のいずれか（コマンドラインと履歴では Step 2–4）を選んで **Run this step** を押します。**Check Device & Offers** は任意です。確認画面には現在の Play アカウントが表示されます。別のアカウントを指定する場合は **Choose account** を使います。ツールは決済画面を開く前に、端末、現在の Play アカウント、対象プランを確認します。
 
@@ -220,7 +220,7 @@ Android アプリが見つからない場合は、**Open Google Play** を選ぶ
 
 ## コミュニティサポートと関連プロジェクト
 
-A2Z Ai Toolkit のインストールや使用に問題があれば、[ePlus の Telegram サポート・交流投稿](https://t.me/eplus_news/29)で相談したり、トラブルシューティング情報を交換したりできます。再現可能な不具合は [GitHub Issue](https://github.com/hoangsvit/google-ai/issues) で報告してください。**パスワード、OTP/2FA コード、オファー・購入トークン、個人情報を含むログ、カード情報を公開しないでください。** Google の公式サポートではありません。
+A2Z Ai Toolkit のインストールや使用に問題があれば、[ePlus の Telegram サポート・交流投稿](https://t.me/eplus_news/29)で相談したり、トラブルシューティング情報を交換したりできます。再現可能な不具合は [GitHub Issue](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues) で報告してください。**パスワード、OTP/2FA コード、オファー・購入トークン、個人情報を含むログ、カード情報を公開しないでください。** Google の公式サポートではありません。
 
 **Telegram Boost でプロジェクトを応援：** A2Z Ai Toolkit が役に立ち、Telegram Premium をご利用の場合は、お持ちのブーストを使って [@eplus_news をブースト](https://t.me/eplus_news?boost) していただけると幸いです。チャンネルのコミュニティ機能の拡充につながります。ブーストは任意であり、ツールの利用、機能、サポートには影響しません。
 

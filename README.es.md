@@ -1,6 +1,6 @@
 # A2Z Ai Toolkit — Español
 
-<!-- Source README.md git-blob: 973eb5257dd3f998d4d9bdb5734664c7d52b5c07 -->
+<!-- Source README.md git-blob: c90170a6b78d8571d1004f4b037e6a80370c0c39 -->
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Bahasa Indonesia](README.id.md) · [Filipino](README.fil.md) · [Русский](README.ru.md)
 
@@ -33,7 +33,7 @@ Tras la actualización, ejecuta el comando correspondiente a tu sistema.
 | --- | --- | --- |
 | `.\run-all.ps1` | `sh run-macos.sh` | `sh run-linux.sh` |
 
-En **Settings**, la rama de desarrollo se compara con la rama dev de GitHub y las demás copias de Git con main. Para un ZIP con etiqueta se consulta la última versión estable. Para actualizarlo, extrae la nueva versión en otra carpeta. [GitHub Releases](https://github.com/hoangsvit/google-ai/releases)
+En **Settings**, la rama de desarrollo se compara con la rama dev de GitHub y las demás copias de Git con main. Para un ZIP con etiqueta se consulta la última versión estable. Para actualizarlo, extrae la nueva versión en otra carpeta. [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases)
 
 ## Descargo de responsabilidad
 
@@ -76,8 +76,8 @@ También puedes consultar la [guía ilustrada de instalación en GitHub Wiki](ht
 En PowerShell:
 
 ```powershell
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 .\run-all.ps1
 ```
 
@@ -93,13 +93,13 @@ El estado debe ser `device`, no `offline` ni `unauthorized`. Más información e
 
 ### Si la versión más reciente no funciona, prueba una versión publicada
 
-Si la versión más reciente del repositorio falla, puedes probar **una versión publicada anteriormente** en [GitHub Releases](https://github.com/hoangsvit/google-ai/releases). Lee las notas y descarga el paquete de Windows **si está adjunto**. Si únicamente aparece el archivo automático **Source code (zip)** de GitHub, descárgalo, descomprímelo, abre PowerShell en la carpeta extraída y ejecuta:
+Si la versión más reciente del repositorio falla, puedes probar **una versión publicada anteriormente** en [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases). Lee las notas y descarga el paquete de Windows **si está adjunto**. Si únicamente aparece el archivo automático **Source code (zip)** de GitHub, descárgalo, descomprímelo, abre PowerShell en la carpeta extraída y ejecuta:
 
 ```powershell
 .\run-all.ps1
 ```
 
-**Source code (zip) no es un `.exe` precompilado ni un instalador.** Guarda la versión publicada en **otra carpeta**, sin sobrescribir tu copia actual. Una versión anterior puede no contener las correcciones más recientes; siguen siendo necesarios Windows, Python, MuMuPlayer, ADB/Frida y las mismas precauciones sobre pagos. Si el problema continúa, consulta la [guía de solución de problemas](docs/DETAILED-GUIDE.md) o [abre una incidencia](https://github.com/hoangsvit/google-ai/issues).
+**Source code (zip) no es un `.exe` precompilado ni un instalador.** Guarda la versión publicada en **otra carpeta**, sin sobrescribir tu copia actual. Una versión anterior puede no contener las correcciones más recientes; siguen siendo necesarios Windows, Python, MuMuPlayer, ADB/Frida y las mismas precauciones sobre pagos. Si el problema continúa, consulta la [guía de solución de problemas](docs/DETAILED-GUIDE.md) o [abre una incidencia](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues).
 
 ## macOS — Instalación y ejecución
 
@@ -108,8 +108,8 @@ En macOS, instala **Git**, **Python 3.10+** y **Android SDK Platform-Tools (ADB)
 Abre **Terminal** y ejecuta:
 
 ```sh
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 adb devices
 sh run-macos.sh
 ```
@@ -121,8 +121,8 @@ sh run-macos.sh
 En Ubuntu x86_64, instala Git, Python 3.10 o posterior con `venv` y `pip`, y Android SDK Platform-Tools. Agrega `adb` a `PATH` o indica la ruta del ejecutable en `ADB_PATH`. Conecta por USB un teléfono Android con acceso root, Google Play Store y Google One. Activa la depuración USB, desbloquea el teléfono y autoriza la conexión. Comprueba que ADB muestre un solo dispositivo con estado `device`.
 
 ```sh
-git clone --branch main --single-branch https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone --branch main --single-branch https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 "${ADB_PATH:-adb}" devices
 sh run-linux.sh
 ```
@@ -175,7 +175,7 @@ El estado cambia de **Ready** a **Scanning**, luego a **Review**. Continue solic
 
 Ninguna pestaña garantiza elegibilidad, una suscripción gratuita ni un reembolso. El flujo directo de Ultra y el flujo Pro no se han verificado en dispositivos reales con Windows, macOS o Linux ni en Google Play real.
 
-Consulta el dispositivo y las ofertas en **Settings**, y consulta las ofertas en **Pro**. La fila de progreso de **Ultra** destaca el paso en curso y muestra **Verified** cuando confirmas el resultado en Google Play. Junto al nombre de la herramienta figura la versión instalada o el identificador corto del commit. Puedes comparar la versión con las [publicaciones de GitHub](https://github.com/hoangsvit/google-ai/releases). La cabecera también muestra la fecha y la hora locales y el desfase UTC. En la parte izquierda de la barra inferior están **Debug**, **Run** y **Quit**. A la derecha, **Support** ofrece dos enlaces de Telegram: **Announcements** para los avisos y **Group Chat** para el grupo de conversación.
+Consulta el dispositivo y las ofertas en **Settings**, y consulta las ofertas en **Pro**. La fila de progreso de **Ultra** destaca el paso en curso y muestra **Verified** cuando confirmas el resultado en Google Play. Junto al nombre de la herramienta figura la versión instalada o el identificador corto del commit. Puedes comparar la versión con las [publicaciones de GitHub](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases). La cabecera también muestra la fecha y la hora locales y el desfase UTC. En la parte izquierda de la barra inferior están **Debug**, **Run** y **Quit**. A la derecha, **Support** ofrece dos enlaces de Telegram: **Announcements** para los avisos y **Group Chat** para el grupo de conversación.
 
 En la pestaña **Ultra**, selecciona `Ultra 30 TB · g1.ai.pro` o `Ultra 20 TB · g1.20tb.v2` y pulsa **Run this step** para preparar el paquete en un paso ([guía del paquete Ultra](docs/ultra-bundle-checkout.md)). Si prefieres los tres pasos del Plan A, despliega **Legacy steps  +**, elige el paso 1, 2 o 3 (pasos 2–4 en la línea de comandos y el historial) y selecciona **Run this step**. **Check Device & Offers** es opcional. La ventana de confirmación muestra el perfil activo de Play. Usa **Choose account** para indicar otro perfil. La herramienta comprueba el dispositivo, la cuenta activa de Play y la oferta antes de abrir la pantalla de pago.
 
@@ -219,7 +219,7 @@ Si la herramienta indica que falta una aplicación de Android, pulsa **Open Goog
 
 ## Soporte comunitario y proyectos relacionados
 
-Si tienes problemas para instalar o utilizar A2Z Ai Toolkit, puedes contactar e intercambiar consejos con la comunidad en la [publicación de soporte y debate de ePlus en Telegram](https://t.me/eplus_news/29). Para errores reproducibles, también puedes [abrir un Issue en GitHub](https://github.com/hoangsvit/google-ai/issues). **No compartas contraseñas, códigos OTP/2FA, tokens de ofertas o compras, registros sin anonimizar ni datos de tarjetas.** No es un canal de soporte oficial de Google.
+Si tienes problemas para instalar o utilizar A2Z Ai Toolkit, puedes contactar e intercambiar consejos con la comunidad en la [publicación de soporte y debate de ePlus en Telegram](https://t.me/eplus_news/29). Para errores reproducibles, también puedes [abrir un Issue en GitHub](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues). **No compartas contraseñas, códigos OTP/2FA, tokens de ofertas o compras, registros sin anonimizar ni datos de tarjetas.** No es un canal de soporte oficial de Google.
 
 **Apoya el proyecto con los boosts de Telegram:** Si A2Z Ai Toolkit te ha resultado útil y tienes Telegram Premium, considera utilizar uno de tus boosts disponibles para [impulsar @eplus_news](https://t.me/eplus_news?boost). Tu apoyo ayuda a desbloquear más funciones comunitarias en el canal. Es totalmente voluntario y no afecta al acceso a la herramienta, sus funciones ni al soporte.
 

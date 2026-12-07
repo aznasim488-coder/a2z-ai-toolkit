@@ -41,8 +41,8 @@ Hướng dẫn cài đặt bổ sung: [GitHub Wiki — Install](https://github.c
 Mở PowerShell:
 
 ```powershell
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 .\run-all.ps1
 ```
 
@@ -65,13 +65,13 @@ Thiết bị phải ở trạng thái `device`, không phải `offline` hoặc `
 
 ### Phương án thay thế: sử dụng bản phát hành khi gặp lỗi
 
-Nếu phiên bản mới nhất chạy từ source gặp lỗi, bạn có thể thử **bản phát hành đã công bố** tại [GitHub Releases](https://github.com/hoangsvit/google-ai/releases). Chọn một phiên bản, đọc ghi chú phát hành và tải gói Windows **nếu có file đính kèm**. Nếu chỉ có **Source code (zip)** do GitHub cung cấp, hãy tải ZIP, giải nén, mở PowerShell ngay trong thư mục đã giải nén rồi chạy:
+Nếu phiên bản mới nhất chạy từ source gặp lỗi, bạn có thể thử **bản phát hành đã công bố** tại [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases). Chọn một phiên bản, đọc ghi chú phát hành và tải gói Windows **nếu có file đính kèm**. Nếu chỉ có **Source code (zip)** do GitHub cung cấp, hãy tải ZIP, giải nén, mở PowerShell ngay trong thư mục đã giải nén rồi chạy:
 
 ```powershell
 .\run-all.ps1
 ```
 
-**Source code (zip) không phải ứng dụng `.exe` hay bộ cài dựng sẵn.** Nên giữ bản phát hành trong **thư mục riêng**, không chép đè lên bản source đang dùng. Bản phát hành cũ có thể chưa chứa những bản sửa lỗi mới và vẫn cần Windows, Python, MuMuPlayer, ADB/Frida cùng các lưu ý về thanh toán. Nếu lỗi vẫn xảy ra, xem [hướng dẫn khắc phục](../../docs/DETAILED-GUIDE.md) hoặc [tạo Issue](https://github.com/hoangsvit/google-ai/issues).
+**Source code (zip) không phải ứng dụng `.exe` hay bộ cài dựng sẵn.** Nên giữ bản phát hành trong **thư mục riêng**, không chép đè lên bản source đang dùng. Bản phát hành cũ có thể chưa chứa những bản sửa lỗi mới và vẫn cần Windows, Python, MuMuPlayer, ADB/Frida cùng các lưu ý về thanh toán. Nếu lỗi vẫn xảy ra, xem [hướng dẫn khắc phục](../../docs/DETAILED-GUIDE.md) hoặc [tạo Issue](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues).
 
 ## 3. Sử dụng giao diện
 
@@ -172,7 +172,7 @@ Log được lưu trong `logs/`, báo cáo trong `ultra0-report/`. **Không chia
 
 ## Hỗ trợ cộng đồng và dự án liên quan
 
-Nếu gặp vấn đề khi cài đặt hoặc sử dụng A2Z Ai Toolkit, hãy truy cập [bài đăng hỗ trợ trên Telegram ePlus](https://t.me/eplus_news/29) để liên lạc, trao đổi kinh nghiệm và nhờ cộng đồng hỗ trợ. Với lỗi kỹ thuật có thể tái hiện, bạn cũng có thể [tạo GitHub Issue](https://github.com/hoangsvit/google-ai/issues). **Không chia sẻ mật khẩu, mã OTP/2FA, offer/purchase token, log chưa che thông tin cá nhân hoặc dữ liệu thẻ thanh toán.** Đây là hỗ trợ cộng đồng, không phải kênh hỗ trợ chính thức của Google.
+Nếu gặp vấn đề khi cài đặt hoặc sử dụng A2Z Ai Toolkit, hãy truy cập [bài đăng hỗ trợ trên Telegram ePlus](https://t.me/eplus_news/29) để liên lạc, trao đổi kinh nghiệm và nhờ cộng đồng hỗ trợ. Với lỗi kỹ thuật có thể tái hiện, bạn cũng có thể [tạo GitHub Issue](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues). **Không chia sẻ mật khẩu, mã OTP/2FA, offer/purchase token, log chưa che thông tin cá nhân hoặc dữ liệu thẻ thanh toán.** Đây là hỗ trợ cộng đồng, không phải kênh hỗ trợ chính thức của Google.
 
 **Không tham gia được chương trình Google AI Pro?** Bạn có thể tham khảo [Muse Invite Hub](https://github.com/ePlus-DEV/muse-invite-hub), một dự án khác của ePlus.DEV để [tìm kiếm hoặc chia sẻ mã mời Muse](https://muse.eplus.dev/). **Muse là dịch vụ riêng**, mã mời Muse **không kích hoạt và không thay thế** quyền đăng ký Google AI Pro. Mã mời có thể hết lượt hoặc bị giới hạn theo khu vực/tài khoản.
 

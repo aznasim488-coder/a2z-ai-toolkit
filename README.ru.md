@@ -1,6 +1,6 @@
 # A2Z Ai Toolkit — Русский
 
-<!-- Source README.md git-blob: 973eb5257dd3f998d4d9bdb5734664c7d52b5c07 -->
+<!-- Source README.md git-blob: c90170a6b78d8571d1004f4b037e6a80370c0c39 -->
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Bahasa Indonesia](README.id.md) · [Filipino](README.fil.md) · **Русский**
 
@@ -31,7 +31,7 @@ git pull --ff-only
 | --- | --- | --- |
 | `.\run-all.ps1` | `sh run-macos.sh` | `sh run-linux.sh` |
 
-В **Settings** ветка разработки сравнивается с веткой dev на GitHub, остальные рабочие копии Git — с main. Для ZIP-архива релиза с тегом программа проверяет последнюю стабильную версию. Чтобы обновить такую установку, распакуйте новый релиз в отдельную папку. [GitHub Releases](https://github.com/hoangsvit/google-ai/releases)
+В **Settings** ветка разработки сравнивается с веткой dev на GitHub, остальные рабочие копии Git — с main. Для ZIP-архива релиза с тегом программа проверяет последнюю стабильную версию. Чтобы обновить такую установку, распакуйте новый релиз в отдельную папку. [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases)
 
 ## 1. Отказ от ответственности
 
@@ -75,8 +75,8 @@ MuMuPlayer не входит в репозиторий и не загружае�
 Откройте PowerShell в нужной папке:
 
 ```powershell
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 .\run-all.ps1
 ```
 
@@ -92,7 +92,7 @@ adb devices
 
 ### Альтернатива: опубликованный ранее релиз
 
-При ошибках актуальной версии откройте [GitHub Releases](https://github.com/hoangsvit/google-ai/releases), прочитайте примечания и скачайте пакет Windows, если он приложен. Если доступен только Source code (zip), распакуйте архив и запустите `.\run-all.ps1` из PowerShell в распакованной папке. Архив исходников — не готовый `.exe` или установщик. Держите его в отдельной папке для сравнения и отката. Старый релиз может не содержать новых исправлений; всё равно нужны Windows, Python, MuMuPlayer, ADB/Frida и меры предосторожности при оплате. Если ошибка сохраняется, [сообщите о ней](https://github.com/hoangsvit/google-ai/issues).
+При ошибках актуальной версии откройте [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases), прочитайте примечания и скачайте пакет Windows, если он приложен. Если доступен только Source code (zip), распакуйте архив и запустите `.\run-all.ps1` из PowerShell в распакованной папке. Архив исходников — не готовый `.exe` или установщик. Держите его в отдельной папке для сравнения и отката. Старый релиз может не содержать новых исправлений; всё равно нужны Windows, Python, MuMuPlayer, ADB/Frida и меры предосторожности при оплате. Если ошибка сохраняется, [сообщите о ней](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues).
 
 ## macOS — Установка и запуск
 
@@ -101,8 +101,8 @@ adb devices
 Требуются Git, Python 3.10+, ADB (Homebrew: `brew install android-platform-tools`) и Android-устройство/эмулятор с root, Google Play Store и Google One. MuMuPlayer Pro for Mac поддерживает Apple Silicon; для Intel нужна другая совместимая среда с root.
 
 ```sh
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 adb devices
 sh run-macos.sh
 ```
@@ -114,8 +114,8 @@ sh run-macos.sh
 На Ubuntu x86_64 установите Git, Python 3.10+ с venv/pip и Android SDK Platform-Tools. Добавьте adb в PATH или укажите ADB_PATH. Подключите по USB телефон Android с root, Google Play Store и Google One. Включите USB-отладку, разблокируйте телефон, подтвердите авторизацию; ADB должен показывать одно устройство со статусом device.
 
 ```sh
-git clone --branch main --single-branch https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone --branch main --single-branch https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 "${ADB_PATH:-adb}" devices
 sh run-linux.sh
 ```
@@ -180,7 +180,7 @@ Android 16 и новее блокируются до настройки устр
 
 Шаг 1 не инициирует покупку, но подготовка может установить/исправить ADB/Frida и изменить эмулятор или сеть. Шаг 0 — диагностика и настройка, а не гарантия отсутствия локальных изменений.
 
-Строка прогресса Ultra выделяет текущий этап; Verified появляется после вашего подтверждения в Google Play. Карточки устройства и аккаунта обновляются по наблюдаемым данным и маскируют идентификаторы. Рядом с названием инструмента указана установленная версия или короткий идентификатор коммита. Версию можно сверить со списком [релизов на GitHub](https://github.com/hoangsvit/google-ai/releases). В заголовке также отображаются местная дата, время и смещение относительно UTC. Слева на нижней панели находятся **Debug**, **Run** и **Quit**. Справа в разделе **Support** есть две ссылки на Telegram: **Announcements** для объявлений и **Group Chat** для общения в группе.
+Строка прогресса Ultra выделяет текущий этап; Verified появляется после вашего подтверждения в Google Play. Карточки устройства и аккаунта обновляются по наблюдаемым данным и маскируют идентификаторы. Рядом с названием инструмента указана установленная версия или короткий идентификатор коммита. Версию можно сверить со списком [релизов на GitHub](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases). В заголовке также отображаются местная дата, время и смещение относительно UTC. Слева на нижней панели находятся **Debug**, **Run** и **Quit**. Справа в разделе **Support** есть две ссылки на Telegram: **Announcements** для объявлений и **Group Chat** для общения в группе.
 
 Карточка Device показывает версию Android, SDK, ABI процессора и транспорт ADB; наведите курсор для подробностей. Choose account перечисляет аккаунты Android. Перед повтором выберите нужный профиль в Play Store и Google One; активный аккаунт Play проверяется отдельно.
 
@@ -215,7 +215,7 @@ Android 16 и новее блокируются до настройки устр
 
 ## Поддержка сообщества и другие проекты
 
-[Обсуждение ePlus в Telegram](https://t.me/eplus_news/29) — помощь с установкой и неполадками; [GitHub Issues](https://github.com/hoangsvit/google-ai/issues) — воспроизводимые ошибки. Никогда не публикуйте пароли, коды 2FA, токены предложений/покупок, полные необработанные логи или данные карт. Сообщество не является официальной поддержкой Google.
+[Обсуждение ePlus в Telegram](https://t.me/eplus_news/29) — помощь с установкой и неполадками; [GitHub Issues](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues) — воспроизводимые ошибки. Никогда не публикуйте пароли, коды 2FA, токены предложений/покупок, полные необработанные логи или данные карт. Сообщество не является официальной поддержкой Google.
 
 Пользователи Telegram Premium могут добровольно [поддержать @eplus_news бустом](https://t.me/eplus_news?boost). Это помогает развивать возможности сообщества и не влияет на доступ к toolkit или поддержку.
 

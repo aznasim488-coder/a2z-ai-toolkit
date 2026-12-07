@@ -4,7 +4,7 @@ Thanks for helping improve the Windows, macOS and Linux implementations of this 
 
 ## Report an issue
 
-Use [GitHub Issues](https://github.com/hoangsvit/google-ai/issues) and include the command, Windows/Android version, relevant non-sensitive errors, and steps to reproduce. **Redact** Google account emails, passwords, payment details, offer/purchase tokens, device identifiers, and local credentials.
+Use [GitHub Issues](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues) and include the command, Windows/Android version, relevant non-sensitive errors, and steps to reproduce. **Redact** Google account emails, passwords, payment details, offer/purchase tokens, device identifiers, and local credentials.
 
 ## Branches and releases
 
@@ -23,7 +23,7 @@ The [Linux launcher](docs/LINUX.md) shares the native stage adapter with macOS. 
 
 ## Propose a change
 
-Open a [pull request](https://github.com/hoangsvit/google-ai/pulls) targeting `dev` with one focused improvement. Keep the original step mappings intact, explain any behavior change, and add mock tests for fixes. Do not run live subscription checkout in CI.
+Open a [pull request](https://github.com/aznasim488-coder/a2z-ai-toolkit/pulls) targeting `dev` with one focused improvement. Keep the original step mappings intact, explain any behavior change, and add mock tests for fixes. Do not run live subscription checkout in CI.
 
 To add or change a Google Play product ID (SKU) or offer ID, edit only [`assets/catalog/sku_catalog.json`](assets/catalog/sku_catalog.json) and follow [Adding a new SKU](docs/SKU-EXPLORER.md#adding-a-new-sku). Do not hard-code product IDs in Python, PowerShell or JavaScript sources.
 

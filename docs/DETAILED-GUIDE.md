@@ -23,8 +23,8 @@ The original helper `setup_env.py` can install Frida and ADB and attempt to conn
 Clone the repository if needed, or update it:
 
 ```powershell
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 git pull --ff-only
 ```
 

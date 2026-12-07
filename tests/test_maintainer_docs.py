@@ -18,7 +18,7 @@ class MaintainerDocumentationTests(unittest.TestCase):
         content = self.read("ANNOUNCE.md")
         self.assertIn("A2Z Ai Toolkit", content)
         self.assertNotIn("Google AI Android Toolkit", content)
-        self.assertIn("https://github.com/hoangsvit/google-ai/releases", content)
+        self.assertIn("https://github.com/aznasim488-coder/a2z-ai-toolkit/releases", content)
         self.assertIn("Steps 2", content)
         self.assertIn("Google Play", content)
         self.assertIn("Vietnamese", content)

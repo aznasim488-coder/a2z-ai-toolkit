@@ -104,7 +104,7 @@ class ReadmeLocalesTests(unittest.TestCase):
                 guide = detailed_content(overview) if overview in HISTORICAL_OVERVIEWS else content(overview)
                 for url in (
                     "https://t.me/eplus_news/29",
-                    "https://github.com/hoangsvit/google-ai/issues",
+                    "https://github.com/aznasim488-coder/a2z-ai-toolkit/issues",
                     "https://github.com/ePlus-DEV/muse-invite-hub",
                     "https://muse.eplus.dev/",
                 ):

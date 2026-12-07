@@ -1,6 +1,6 @@
 # A2Z Ai Toolkit — Tiếng Việt
 
-<!-- Source README.md git-blob: 973eb5257dd3f998d4d9bdb5734664c7d52b5c07 -->
+<!-- Source README.md git-blob: c90170a6b78d8571d1004f4b037e6a80370c0c39 -->
 
 [English](README.md) · **Tiếng Việt** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Bahasa Indonesia](README.id.md) · [Filipino](README.fil.md) · [Русский](README.ru.md)
 
@@ -33,7 +33,7 @@ Cập nhật xong, chạy lại bằng lệnh tương ứng với hệ điều h
 | --- | --- | --- |
 | `.\run-all.ps1` | `sh run-macos.sh` | `sh run-linux.sh` |
 
-Trong **Settings**, bản clone trên nhánh dev được đối chiếu với dev trên GitHub. Các bản clone khác được đối chiếu với main. Với bản ZIP có tag, toolkit kiểm tra bản phát hành ổn định mới nhất. Để cập nhật bản ZIP, tải bản phát hành mới và giải nén vào thư mục riêng. [GitHub Releases](https://github.com/hoangsvit/google-ai/releases)
+Trong **Settings**, bản clone trên nhánh dev được đối chiếu với dev trên GitHub. Các bản clone khác được đối chiếu với main. Với bản ZIP có tag, toolkit kiểm tra bản phát hành ổn định mới nhất. Để cập nhật bản ZIP, tải bản phát hành mới và giải nén vào thư mục riêng. [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases)
 
 ## Tuyên bố miễn trừ trách nhiệm
 
@@ -78,8 +78,8 @@ Bạn có thể xem thêm [hướng dẫn cài đặt kèm hình ảnh trên Git
 Mở PowerShell:
 
 ```powershell
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 .\run-all.ps1
 ```
 
@@ -95,13 +95,13 @@ Thiết bị phải ở trạng thái `device`, không phải `offline` hoặc `
 
 ### Phương án thay thế: sử dụng bản phát hành khi gặp lỗi
 
-Nếu phiên bản mới nhất chạy từ source gặp lỗi, bạn có thể thử **bản phát hành đã công bố** tại [GitHub Releases](https://github.com/hoangsvit/google-ai/releases). Chọn một phiên bản, đọc ghi chú phát hành và tải gói Windows **nếu có file đính kèm**. Nếu chỉ có **Source code (zip)** do GitHub cung cấp, hãy tải ZIP, giải nén, mở PowerShell ngay trong thư mục đã giải nén rồi chạy:
+Nếu phiên bản mới nhất chạy từ source gặp lỗi, bạn có thể thử **bản phát hành đã công bố** tại [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases). Chọn một phiên bản, đọc ghi chú phát hành và tải gói Windows **nếu có file đính kèm**. Nếu chỉ có **Source code (zip)** do GitHub cung cấp, hãy tải ZIP, giải nén, mở PowerShell ngay trong thư mục đã giải nén rồi chạy:
 
 ```powershell
 .\run-all.ps1
 ```
 
-**Source code (zip) chỉ là mã nguồn, không phải tệp `.exe` hoặc bộ cài đã dựng sẵn.** Nên giữ bản phát hành trong **thư mục riêng**, không chép đè lên bản source đang dùng. Bản phát hành cũ có thể chưa chứa những bản sửa lỗi mới và vẫn cần Windows, Python, MuMuPlayer, ADB/Frida cùng các lưu ý về thanh toán. Nếu lỗi vẫn xảy ra, xem [hướng dẫn khắc phục](docs/DETAILED-GUIDE.md) hoặc [tạo Issue](https://github.com/hoangsvit/google-ai/issues).
+**Source code (zip) chỉ là mã nguồn, không phải tệp `.exe` hoặc bộ cài đã dựng sẵn.** Nên giữ bản phát hành trong **thư mục riêng**, không chép đè lên bản source đang dùng. Bản phát hành cũ có thể chưa chứa những bản sửa lỗi mới và vẫn cần Windows, Python, MuMuPlayer, ADB/Frida cùng các lưu ý về thanh toán. Nếu lỗi vẫn xảy ra, xem [hướng dẫn khắc phục](docs/DETAILED-GUIDE.md) hoặc [tạo Issue](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues).
 
 ## macOS — Cài đặt và khởi chạy
 
@@ -110,8 +110,8 @@ Trên **macOS**, cài **Git**, **Python 3.10+** và **Android SDK Platform-Tools
 Mở **Terminal** và chạy:
 
 ```sh
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 adb devices
 sh run-macos.sh
 ```
@@ -123,8 +123,8 @@ Lệnh `sh run-macos.sh` mở cùng giao diện Textual với **Steps 0–4**. `
 Trên Ubuntu x86_64, hãy cài Git, Python 3.10 trở lên kèm `venv` và `pip`, cùng Android SDK Platform-Tools. Thêm `adb` vào `PATH` hoặc đặt `ADB_PATH` trỏ tới tệp thực thi. Kết nối qua USB với điện thoại Android đã root và có Google Play Store, Google One. Bật gỡ lỗi USB, mở khóa điện thoại và chấp nhận yêu cầu cấp quyền. ADB phải hiển thị một thiết bị ở trạng thái `device`.
 
 ```sh
-git clone --branch main --single-branch https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone --branch main --single-branch https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 "${ADB_PATH:-adb}" devices
 sh run-linux.sh
 ```
@@ -177,7 +177,7 @@ Trạng thái chuyển từ **Ready** sang **Scanning**, rồi **Review**. Conti
 
 Không tab nào đảm bảo đủ điều kiện, đăng ký miễn phí hay hoàn tiền. Luồng gộp Ultra một lần và quy trình Pro chưa được kiểm chứng trên thiết bị Windows, macOS, Linux thật hay Google Play thật.
 
-Mở **Settings** để kiểm tra thiết bị và ưu đãi, hoặc **Ultra** / **Pro** để quét và mở thanh toán. Trong **Ultra**, hàng tiến trình **Legacy steps  +** làm nổi bật bước đang chạy và chỉ hiện **Verified** sau khi bạn xác nhận trên Google Play. Ngay sau tên công cụ là phiên bản đang chạy hoặc mã commit rút gọn. Bạn có thể đối chiếu số phiên bản với [các bản phát hành trên GitHub](https://github.com/hoangsvit/google-ai/releases). Đầu màn hình cũng hiển thị ngày, giờ địa phương và độ lệch UTC. Bên trái thanh dưới cùng là **Debug**, **Run** và **Quit**. Mục **Support** ở bên phải có hai liên kết Telegram: **Announcements** để xem thông báo và **Group Chat** để vào nhóm trao đổi.
+Mở **Settings** để kiểm tra thiết bị và ưu đãi, hoặc **Ultra** / **Pro** để quét và mở thanh toán. Trong **Ultra**, hàng tiến trình **Legacy steps  +** làm nổi bật bước đang chạy và chỉ hiện **Verified** sau khi bạn xác nhận trên Google Play. Ngay sau tên công cụ là phiên bản đang chạy hoặc mã commit rút gọn. Bạn có thể đối chiếu số phiên bản với [các bản phát hành trên GitHub](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases). Đầu màn hình cũng hiển thị ngày, giờ địa phương và độ lệch UTC. Bên trái thanh dưới cùng là **Debug**, **Run** và **Quit**. Mục **Support** ở bên phải có hai liên kết Telegram: **Announcements** để xem thông báo và **Group Chat** để vào nhóm trao đổi.
 
 Trên tab **Ultra**, mặc định bạn chọn `Ultra 30 TB · g1.ai.pro` hoặc `Ultra 20 TB · g1.20tb.v2` rồi bấm **Run this step** cho luồng gộp một lần ([hướng dẫn gói gộp Ultra](docs/ultra-bundle-checkout.md)). Nếu cần dùng quy trình 3 bước Plan A cũ, hãy mở **Legacy steps  +** (bước 1–3 tương ứng Step 2–4 trong dòng lệnh và lịch sử). **Check Device & Offers** là tùy chọn. Hộp xác nhận hiển thị hồ sơ Play đang hoạt động. Dùng **Choose account** nếu muốn chọn hồ sơ khác. Công cụ kiểm tra thiết bị, tài khoản Play đang hoạt động và ưu đãi trước khi mở thanh toán.
 
@@ -227,7 +227,7 @@ Nếu toolkit báo thiếu ứng dụng Android, bấm **Open Google Play** đ�
 
 ## Hỗ trợ cộng đồng và dự án liên quan
 
-Nếu gặp vấn đề khi cài đặt hoặc sử dụng A2Z Ai Toolkit, hãy truy cập [bài đăng hỗ trợ trên Telegram ePlus](https://t.me/eplus_news/29) để liên lạc, trao đổi kinh nghiệm và nhờ cộng đồng hỗ trợ. Với lỗi kỹ thuật có thể tái hiện, bạn cũng có thể [tạo GitHub Issue](https://github.com/hoangsvit/google-ai/issues). **Không chia sẻ mật khẩu, mã OTP/2FA, offer/purchase token, log chưa che thông tin cá nhân hoặc dữ liệu thẻ thanh toán.** Đây là hỗ trợ cộng đồng, không phải kênh hỗ trợ chính thức của Google.
+Nếu gặp vấn đề khi cài đặt hoặc sử dụng A2Z Ai Toolkit, hãy truy cập [bài đăng hỗ trợ trên Telegram ePlus](https://t.me/eplus_news/29) để liên lạc, trao đổi kinh nghiệm và nhờ cộng đồng hỗ trợ. Với lỗi kỹ thuật có thể tái hiện, bạn cũng có thể [tạo GitHub Issue](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues). **Không chia sẻ mật khẩu, mã OTP/2FA, offer/purchase token, log chưa che thông tin cá nhân hoặc dữ liệu thẻ thanh toán.** Đây là hỗ trợ cộng đồng, không phải kênh hỗ trợ chính thức của Google.
 
 **Ủng hộ dự án bằng Telegram Boost:** Nếu A2Z Ai Toolkit hữu ích với bạn và bạn có Telegram Premium, hãy cân nhắc dùng lượt Boost sẵn có để [Boost kênh @eplus_news](https://t.me/eplus_news?boost). Sự ủng hộ của bạn giúp mở khóa thêm tính năng cộng đồng trên kênh Telegram. Việc Boost hoàn toàn tự nguyện, không ảnh hưởng đến quyền sử dụng công cụ, các tính năng hay việc nhận hỗ trợ.
 

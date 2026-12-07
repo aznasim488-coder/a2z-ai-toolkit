@@ -1,6 +1,6 @@
 # A2Z Ai Toolkit — Filipino
 
-<!-- Source README.md git-blob: 973eb5257dd3f998d4d9bdb5734664c7d52b5c07 -->
+<!-- Source README.md git-blob: c90170a6b78d8571d1004f4b037e6a80370c0c39 -->
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Bahasa Indonesia](README.id.md) · **Filipino** · [Русский](README.ru.md)
 
@@ -31,7 +31,7 @@ Pagkatapos mag-update, patakbuhin muli ang command para sa iyong operating syste
 | --- | --- | --- |
 | `.\run-all.ps1` | `sh run-macos.sh` | `sh run-linux.sh` |
 
-Sa **Settings**, inihahambing ang development branch sa dev sa GitHub at ang iba pang Git checkout sa main. Para sa release ZIP na may tag, tinitingnan ang pinakabagong stable release. Para i-update ang ZIP, i-extract ang bagong release sa hiwalay na folder. [GitHub Releases](https://github.com/hoangsvit/google-ai/releases)
+Sa **Settings**, inihahambing ang development branch sa dev sa GitHub at ang iba pang Git checkout sa main. Para sa release ZIP na may tag, tinitingnan ang pinakabagong stable release. Para i-update ang ZIP, i-extract ang bagong release sa hiwalay na folder. [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases)
 
 ## 1. Paunawa at limitasyon
 
@@ -75,8 +75,8 @@ Hindi kasama sa repository at hindi awtomatikong dina-download ang MuMuPlayer. K
 Buksan ang PowerShell sa napiling folder:
 
 ```powershell
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 .\run-all.ps1
 ```
 
@@ -92,7 +92,7 @@ Dapat `device` ang status, hindi `offline` o `unauthorized`. Kung wala sa PATH, 
 
 ### Alternatibong naunang release
 
-Kung may error sa bagong bersyon, tingnan ang [GitHub Releases](https://github.com/hoangsvit/google-ai/releases), basahin ang release notes at kunin ang Windows package kung mayroon. Kung Source code (zip) lang ang available, i-extract ito at patakbuhin ang `.\run-all.ps1` sa PowerShell sa folder. Hindi prebuilt `.exe` o installer ang source ZIP. Ilagay sa hiwalay na folder para maikumpara at maibalik ang dating bersyon. Maaaring wala sa lumang release ang bagong fixes; kailangan pa rin ang Windows, Python, MuMuPlayer, ADB/Frida at mga pag-iingat sa pagbabayad. [Mag-ulat ng isyu](https://github.com/hoangsvit/google-ai/issues) kung nagpapatuloy.
+Kung may error sa bagong bersyon, tingnan ang [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases), basahin ang release notes at kunin ang Windows package kung mayroon. Kung Source code (zip) lang ang available, i-extract ito at patakbuhin ang `.\run-all.ps1` sa PowerShell sa folder. Hindi prebuilt `.exe` o installer ang source ZIP. Ilagay sa hiwalay na folder para maikumpara at maibalik ang dating bersyon. Maaaring wala sa lumang release ang bagong fixes; kailangan pa rin ang Windows, Python, MuMuPlayer, ADB/Frida at mga pag-iingat sa pagbabayad. [Mag-ulat ng isyu](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues) kung nagpapatuloy.
 
 ## macOS — I-install at patakbuhin
 
@@ -101,8 +101,8 @@ Gamitin ang Terminal (zsh/bash), hindi PowerShell. Huwag patakbuhin ang Windows-
 Kailangan ang Git, Python 3.10+, ADB (Homebrew: `brew install android-platform-tools`), at rooted Android device/emulator na may Google Play Store at Google One. Para sa Apple Silicon ang MuMuPlayer Pro for Mac; ibang compatible na rooted Android ang kailangan sa Intel.
 
 ```sh
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 adb devices
 sh run-macos.sh
 ```
@@ -114,8 +114,8 @@ Inihahanda ng launcher ang Textual at Frida 16.5.9 sa lokal na .venv. Opsyon: `s
 Sa Ubuntu x86_64, i-install ang Git, Python 3.10+ na may venv/pip at Android SDK Platform-Tools. Ilagay ang adb sa PATH o itakda ang ADB_PATH. Ikonekta sa USB ang rooted Android phone na may Play Store at Google One. Paganahin ang USB debugging, i-unlock ang phone, tanggapin ang authorization at tiyaking isang device lamang ang may status na device.
 
 ```sh
-git clone --branch main --single-branch https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone --branch main --single-branch https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 "${ADB_PATH:-adb}" devices
 sh run-linux.sh
 ```
@@ -180,7 +180,7 @@ May hiwalay na approval bawat paid step. Kumpirmahin nang manu-mano sa Google Pl
 
 Hindi bumibili ang Step 1, ngunit maaaring mag-install/mag-ayos ng ADB/Frida at magbago ng emulator/network ang paghahanda. Ang Step 0 ay setup/diagnostics, hindi garantiya ng kawalan ng lokal na epekto.
 
-Ipinapakita sa Ultra progress row ang kasalukuyang step; Verified pagkatapos mong kumpirmahin sa Play. Ina-update ang device/account cards mula sa obserbasyon at tinatakpan ang account identifiers. Nasa tabi ng pangalan ng toolkit ang naka-install na bersiyon o maikling commit ID. Ihambing ang bersiyon sa [mga release sa GitHub](https://github.com/hoangsvit/google-ai/releases). Nasa itaas din ang lokal na petsa, oras at diperensiya sa UTC. Nasa kaliwa sa ibaba ang **Debug**, **Run** at **Quit**. Nasa kanan ang **Support**, na may dalawang link sa Telegram: **Announcements** para sa mga anunsiyo at **Group Chat** para sa talakayan ng grupo.
+Ipinapakita sa Ultra progress row ang kasalukuyang step; Verified pagkatapos mong kumpirmahin sa Play. Ina-update ang device/account cards mula sa obserbasyon at tinatakpan ang account identifiers. Nasa tabi ng pangalan ng toolkit ang naka-install na bersiyon o maikling commit ID. Ihambing ang bersiyon sa [mga release sa GitHub](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases). Nasa itaas din ang lokal na petsa, oras at diperensiya sa UTC. Nasa kaliwa sa ibaba ang **Debug**, **Run** at **Quit**. Nasa kanan ang **Support**, na may dalawang link sa Telegram: **Announcements** para sa mga anunsiyo at **Group Chat** para sa talakayan ng grupo.
 
 Ipinapakita ng Device card ang Android release, SDK, CPU ABI at ADB transport; i-hover para sa detalye. Choose account ay naglilista ng Android accounts. Piliin ang target profile sa Play Store at Google One bago ulitin; hiwalay ang verification ng aktibong Play account.
 
@@ -215,7 +215,7 @@ Suriin ang subscription, singil, currency at renewal sa [Google Play Subscriptio
 
 ## Suporta ng komunidad at kaugnay na proyekto
 
-[ePlus Telegram discussion](https://t.me/eplus_news/29) para sa installation at troubleshooting; [GitHub Issues](https://github.com/hoangsvit/google-ai/issues) para sa reproducible bugs. Huwag ibahagi ang password, 2FA codes, purchase/offer tokens, buong logs o card details. Hindi opisyal na Google support ang komunidad.
+[ePlus Telegram discussion](https://t.me/eplus_news/29) para sa installation at troubleshooting; [GitHub Issues](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues) para sa reproducible bugs. Huwag ibahagi ang password, 2FA codes, purchase/offer tokens, buong logs o card details. Hindi opisyal na Google support ang komunidad.
 
 Opsyonal ang [pag-boost sa @eplus_news](https://t.me/eplus_news?boost) para sa Telegram Premium users. Nakakatulong ito sa community features at hindi nakakaapekto sa access o suporta ng toolkit.
 

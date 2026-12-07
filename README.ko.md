@@ -1,6 +1,6 @@
 # A2Z Ai Toolkit — 한국어
 
-<!-- Source README.md git-blob: 973eb5257dd3f998d4d9bdb5734664c7d52b5c07 -->
+<!-- Source README.md git-blob: c90170a6b78d8571d1004f4b037e6a80370c0c39 -->
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Bahasa Indonesia](README.id.md) · [Filipino](README.fil.md) · [Русский](README.ru.md)
 
@@ -33,7 +33,7 @@ git pull --ff-only
 | --- | --- | --- |
 | `.\run-all.ps1` | `sh run-macos.sh` | `sh run-linux.sh` |
 
-**Settings**에서는 개발 브랜치를 GitHub의 dev와 비교하고 다른 Git 작업 사본은 main과 비교합니다. 태그가 있는 릴리스 ZIP은 최신 안정 버전과 비교합니다. ZIP 설치를 업데이트하려면 새 릴리스를 별도 폴더에 압축 해제하세요. [GitHub Releases](https://github.com/hoangsvit/google-ai/releases)
+**Settings**에서는 개발 브랜치를 GitHub의 dev와 비교하고 다른 Git 작업 사본은 main과 비교합니다. 태그가 있는 릴리스 ZIP은 최신 안정 버전과 비교합니다. ZIP 설치를 업데이트하려면 새 릴리스를 별도 폴더에 압축 해제하세요. [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases)
 
 ## 면책 고지
 
@@ -76,8 +76,8 @@ git pull --ff-only
 PowerShell에서 실행:
 
 ```powershell
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 .\run-all.ps1
 ```
 
@@ -93,13 +93,13 @@ adb devices
 
 ### 최신 버전이 작동하지 않으면 기존 릴리스 사용
 
-최신 소스 코드 실행 중 오류가 발생한다면 [GitHub Releases](https://github.com/hoangsvit/google-ai/releases)에서 **공개된 릴리스 버전**을 사용해 볼 수 있습니다. 릴리스 노트를 확인하고 Windows용 첨부 파일이 있는 경우 해당 파일을 받으세요. GitHub에서 자동 제공하는 **Source code (zip)**만 있다면 ZIP을 다운로드하고 압축을 푼 다음, 해당 폴더에서 PowerShell을 열어 실행하세요.
+최신 소스 코드 실행 중 오류가 발생한다면 [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases)에서 **공개된 릴리스 버전**을 사용해 볼 수 있습니다. 릴리스 노트를 확인하고 Windows용 첨부 파일이 있는 경우 해당 파일을 받으세요. GitHub에서 자동 제공하는 **Source code (zip)**만 있다면 ZIP을 다운로드하고 압축을 푼 다음, 해당 폴더에서 PowerShell을 열어 실행하세요.
 
 ```powershell
 .\run-all.ps1
 ```
 
-**Source code (zip)은 미리 빌드된 `.exe`나 설치 프로그램이 아닙니다.** 기존 소스 폴더를 덮어쓰지 말고 **별도 폴더**에 보관하세요. 이전 릴리스에는 최신 버그 수정이 빠져 있을 수 있습니다. Windows, Python, MuMuPlayer, ADB/Frida와 결제 관련 주의사항은 여전히 필요합니다. 문제가 계속되면 [문제 해결 가이드](docs/DETAILED-GUIDE.md) 또는 [Issues](https://github.com/hoangsvit/google-ai/issues)를 확인하세요.
+**Source code (zip)은 미리 빌드된 `.exe`나 설치 프로그램이 아닙니다.** 기존 소스 폴더를 덮어쓰지 말고 **별도 폴더**에 보관하세요. 이전 릴리스에는 최신 버그 수정이 빠져 있을 수 있습니다. Windows, Python, MuMuPlayer, ADB/Frida와 결제 관련 주의사항은 여전히 필요합니다. 문제가 계속되면 [문제 해결 가이드](docs/DETAILED-GUIDE.md) 또는 [Issues](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues)를 확인하세요.
 
 ## macOS — 설치 및 실행
 
@@ -108,8 +108,8 @@ macOS에서는 **Git**, **Python 3.10+**, **Android SDK Platform-Tools (ADB)**�
 **Terminal**에서 실행:
 
 ```sh
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 adb devices
 sh run-macos.sh
 ```
@@ -121,8 +121,8 @@ sh run-macos.sh
 Ubuntu x86_64에서 Git, `venv`와 `pip`를 사용할 수 있는 Python 3.10 이상, Android SDK Platform-Tools를 설치하세요. `adb`를 `PATH`에 추가하거나 `ADB_PATH`로 실행 파일을 지정합니다. Google Play 스토어와 Google One이 설치된 루팅 Android 휴대전화를 USB로 연결하세요. USB 디버깅을 켜고 휴대전화의 잠금을 해제한 후 연결을 승인합니다. ADB에 상태가 `device`인 기기가 한 대만 표시되는지 확인하세요.
 
 ```sh
-git clone --branch main --single-branch https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone --branch main --single-branch https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 "${ADB_PATH:-adb}" devices
 sh run-linux.sh
 ```
@@ -175,7 +175,7 @@ Windows에서 **Check Device & Offers**를 실행하면 ADB를 찾고, 필요한
 
 어느 탭도 자격, 무료 구독, 환불을 보장하지 않습니다. 원샷 Ultra 묶음과 Pro 절차는 실제 Windows·macOS·Linux 기기나 실제 Google Play에서 아직 검증되지 않았습니다.
 
-**Settings**에서는 기기와 혜택을, **Pro**에서는 혜택 정보를 확인할 수 있습니다. **Ultra** 진행 줄은 현재 실행 중인 단계를 강조하며, 사용자가 Google Play에서 결과를 확인한 뒤 **Verified**를 표시합니다. 도구 이름 옆에는 설치된 릴리스의 버전 또는 짧은 커밋 ID가 표시됩니다. 버전 번호는 [GitHub 릴리스 목록](https://github.com/hoangsvit/google-ai/releases)과 비교할 수 있습니다. 상단에는 현지 날짜와 시간, UTC 오프셋도 표시됩니다. 하단 왼쪽에는 **Debug**, **Run**, **Quit**가 있습니다. 오른쪽의 **Support**에는 텔레그램 공지 채널인 **Announcements**와 대화방인 **Group Chat** 링크가 있습니다.
+**Settings**에서는 기기와 혜택을, **Pro**에서는 혜택 정보를 확인할 수 있습니다. **Ultra** 진행 줄은 현재 실행 중인 단계를 강조하며, 사용자가 Google Play에서 결과를 확인한 뒤 **Verified**를 표시합니다. 도구 이름 옆에는 설치된 릴리스의 버전 또는 짧은 커밋 ID가 표시됩니다. 버전 번호는 [GitHub 릴리스 목록](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases)과 비교할 수 있습니다. 상단에는 현지 날짜와 시간, UTC 오프셋도 표시됩니다. 하단 왼쪽에는 **Debug**, **Run**, **Quit**가 있습니다. 오른쪽의 **Support**에는 텔레그램 공지 채널인 **Announcements**와 대화방인 **Group Chat** 링크가 있습니다.
 
 **Ultra** 탭에서는 기본적으로 드롭다운에서 `Ultra 30 TB · g1.ai.pro` 또는 `Ultra 20 TB · g1.20tb.v2`를 선택한 뒤 **Run this step**을 눌러 원샷 묶음 결제를 진행합니다([Ultra 원샷 묶음 결제 안내](docs/ultra-bundle-checkout.md)). 기존 3단계 Plan A를 쓰려면 **Legacy steps  +**를 펼쳐 Step 1, 2, 3 중 하나(명령줄과 기록에서는 Step 2–4)를 선택한 뒤 **Run this step**을 누르세요. **Check Device & Offers**는 선택 사항입니다. 확인 창에는 활성 Play 계정이 표시됩니다. 다른 계정을 지정하려면 **Choose account**를 사용하세요. 도구는 결제 화면을 열기 전에 기기, 활성 Play 계정, 혜택을 확인합니다.
 
@@ -220,7 +220,7 @@ Android 앱을 찾을 수 없다는 메시지가 나오면 **Open Google Play**�
 
 ## 커뮤니티 지원 및 관련 프로젝트
 
-A2Z Ai Toolkit 설치나 사용에 문제가 있다면 [ePlus Telegram 지원·토론 게시물](https://t.me/eplus_news/29)에서 커뮤니티와 연락하고 해결 방법을 공유할 수 있습니다. 재현 가능한 버그는 [GitHub Issue](https://github.com/hoangsvit/google-ai/issues)로도 제보해 주세요. **비밀번호, OTP/2FA 코드, 오퍼/구매 토큰, 개인정보가 포함된 원본 로그, 카드 정보를 공개하지 마세요.** Google 공식 지원 채널은 아닙니다.
+A2Z Ai Toolkit 설치나 사용에 문제가 있다면 [ePlus Telegram 지원·토론 게시물](https://t.me/eplus_news/29)에서 커뮤니티와 연락하고 해결 방법을 공유할 수 있습니다. 재현 가능한 버그는 [GitHub Issue](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues)로도 제보해 주세요. **비밀번호, OTP/2FA 코드, 오퍼/구매 토큰, 개인정보가 포함된 원본 로그, 카드 정보를 공개하지 마세요.** Google 공식 지원 채널은 아닙니다.
 
 **Telegram Boost로 프로젝트 응원하기:** A2Z Ai Toolkit이 도움이 되었고 Telegram Premium을 이용 중이라면, 보유한 부스트로 [@eplus_news 채널을 부스트](https://t.me/eplus_news?boost)해 주세요. 채널의 더 많은 커뮤니티 기능을 활성화하는 데 도움이 됩니다. 부스트는 전적으로 자율이며 도구 이용, 기능 또는 지원에 영향을 주지 않습니다.
 

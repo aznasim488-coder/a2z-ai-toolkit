@@ -15,8 +15,8 @@ The engine used by Steps 0 and 1 can request an ADB daemon restart for root, dep
 3. Once Linux support has been merged, clone the stable `main` branch and start the Linux launcher. The ADB check respects `ADB_PATH`:
 
    ```sh
-   git clone --branch main --single-branch https://github.com/hoangsvit/google-ai.git
-   cd google-ai
+   git clone --branch main --single-branch https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+   cd a2z-ai-toolkit
    "${ADB_PATH:-adb}" devices
    sh run-linux.sh
    ```

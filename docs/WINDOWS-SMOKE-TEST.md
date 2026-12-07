@@ -14,7 +14,7 @@ This is the reusable hardware validation checklist for **any A2Z Ai Toolkit rele
 
 ## Obtain the exact CI-tested source archive
 
-1. Open [Windows release smoke tests](https://github.com/hoangsvit/google-ai/actions/workflows/windows-release-smoke.yml). Use **Run workflow** on `main` after the latest changes have been merged; wait for a successful run. A PR run may test a temporary merge commit, not the final commit on `main`.
+1. Open [Windows release smoke tests](https://github.com/aznasim488-coder/a2z-ai-toolkit/actions/workflows/windows-release-smoke.yml). Use **Run workflow** on `main` after the latest changes have been merged; wait for a successful run. A PR run may test a temporary merge commit, not the final commit on `main`.
 2. From that successful run, download its **a2z-ai-toolkit-source-<commit SHA>** artifact. GitHub Actions packages the artifact as a download ZIP containing `a2z-ai-toolkit-source.zip` and `a2z-ai-toolkit-source.zip.sha256`.
 3. Unzip the artifact, then confirm that the SHA-256 value of the inner source ZIP matches the value in the accompanying `.sha256` file:
 
@@ -66,7 +66,7 @@ Only mark real-device validation complete if A–F have been run with no unexpla
 Once this checklist has actually passed for the **exact commit intended for release** and the reusable release workflow has been merged to main:
 
 1. Confirm the **Static checks** workflow for the latest main commit is green.
-2. Open [GitHub Actions](https://github.com/hoangsvit/google-ai/actions), select **Publish A2Z Ai Toolkit (manual)** and choose **Run workflow** on **main**.
+2. Open [GitHub Actions](https://github.com/aznasim488-coder/a2z-ai-toolkit/actions), select **Publish A2Z Ai Toolkit (manual)** and choose **Run workflow** on **main**.
 3. Enter the desired **version**, such as `1.0.1`, `1.1.0`, or `2.0.0-rc.1` (without a `v` prefix). Mark prereleases accordingly.
 4. Enable **I completed docs/WINDOWS-SMOKE-TEST.md on real Windows + MuMu** only after verifying these checks for the release commit.
 5. The workflow reruns Windows smoke tests, verifies Static checks on that exact `main` commit and refuses to overwrite existing tags/releases. If `docs/releases/v<VERSION>.md` exists, it uses those notes; otherwise, it generates GitHub release notes automatically. GitHub then provides the source code archives.

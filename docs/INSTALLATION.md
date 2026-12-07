@@ -29,8 +29,8 @@ For illustrated setup instructions, use the **[Install guide on this project's G
 Open **PowerShell** in the folder where you want to install the toolkit:
 
 ```powershell
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 .\run-all.ps1
 ```
 
@@ -54,10 +54,10 @@ The device must show as `device`, not `offline` or `unauthorized`. If ADB is not
 
 ### Alternative: use a published release if the latest source fails
 
-If you encounter errors when running the latest repository version, you can try a **previously published release** from [GitHub Releases](https://github.com/hoangsvit/google-ai/releases). Open a release, read its notes, and download the available Windows package **if one is attached**. If the release only provides GitHub's automatic **Source code (zip)** archive, download and extract that ZIP, open PowerShell in the extracted folder, and run:
+If you encounter errors when running the latest repository version, you can try a **previously published release** from [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases). Open a release, read its notes, and download the available Windows package **if one is attached**. If the release only provides GitHub's automatic **Source code (zip)** archive, download and extract that ZIP, open PowerShell in the extracted folder, and run:
 
 ```powershell
 .\run-all.ps1
 ```
 
-A **source ZIP is not a prebuilt `.exe` or installer**. Keep the release in a **separate folder** from your current clone so you can compare versions and roll back without overwriting files. Release builds may lack newer bug fixes, and they still require Windows, Python, MuMuPlayer, ADB/Frida and the same billing precautions. If the error persists, check [Troubleshooting](TROUBLESHOOTING.md) or [report an issue](https://github.com/hoangsvit/google-ai/issues).
+A **source ZIP is not a prebuilt `.exe` or installer**. Keep the release in a **separate folder** from your current clone so you can compare versions and roll back without overwriting files. Release builds may lack newer bug fixes, and they still require Windows, Python, MuMuPlayer, ADB/Frida and the same billing precautions. If the error persists, check [Troubleshooting](TROUBLESHOOTING.md) or [report an issue](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues).

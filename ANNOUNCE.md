@@ -12,8 +12,8 @@ These drafts describe the maintained project without promising free subscription
 >
 > **Important:** Steps 2–5 may initiate real Google Play charges. A listed offer or a price of zero does not prove eligibility, activation or renewal. Verify all terms directly in Google Play.
 >
-> Repository: https://github.com/hoangsvit/google-ai
-> Published versions: https://github.com/hoangsvit/google-ai/releases
+> Repository: https://github.com/aznasim488-coder/a2z-ai-toolkit
+> Published versions: https://github.com/aznasim488-coder/a2z-ai-toolkit/releases
 
 ## Technical announcement
 
@@ -25,4 +25,4 @@ These drafts describe the maintained project without promising free subscription
 
 ## One-line summary
 
-> **A2Z Ai Toolkit:** Windows + Android Google AI Pro offer diagnostics (Textual, PowerShell, Python, ADB, Frida), with multilingual guides and optional potentially billable checkout workflows: https://github.com/hoangsvit/google-ai
+> **A2Z Ai Toolkit:** Windows + Android Google AI Pro offer diagnostics (Textual, PowerShell, Python, ADB, Frida), with multilingual guides and optional potentially billable checkout workflows: https://github.com/aznasim488-coder/a2z-ai-toolkit

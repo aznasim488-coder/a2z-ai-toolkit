@@ -1,6 +1,6 @@
 # A2Z Ai Toolkit — 简体中文
 
-<!-- Source README.md git-blob: 973eb5257dd3f998d4d9bdb5734664c7d52b5c07 -->
+<!-- Source README.md git-blob: c90170a6b78d8571d1004f4b037e6a80370c0c39 -->
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Bahasa Indonesia](README.id.md) · [Filipino](README.fil.md) · [Русский](README.ru.md)
 
@@ -33,7 +33,7 @@ git pull --ff-only
 | --- | --- | --- |
 | `.\run-all.ps1` | `sh run-macos.sh` | `sh run-linux.sh` |
 
-**Settings** 会将开发分支与 GitHub 上的 dev 比较，其他 Git 工作副本则与 main 比较。对于带标签的发布版 ZIP，工具会检查最新稳定版。如果使用 ZIP 安装，请将新版解压到单独的目录。 [GitHub Releases](https://github.com/hoangsvit/google-ai/releases)
+**Settings** 会将开发分支与 GitHub 上的 dev 比较，其他 Git 工作副本则与 main 比较。对于带标签的发布版 ZIP，工具会检查最新稳定版。如果使用 ZIP 安装，请将新版解压到单独的目录。 [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases)
 
 ## 免责声明
 
@@ -76,8 +76,8 @@ git pull --ff-only
 在 PowerShell 中运行：
 
 ```powershell
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 .\run-all.ps1
 ```
 
@@ -93,13 +93,13 @@ adb devices
 
 ### 最新版本无法使用时，尝试已发布版本
 
-如果运行仓库最新代码遇到错误，可以尝试 [GitHub Releases](https://github.com/hoangsvit/google-ai/releases) 中**已发布的版本**。先阅读版本说明；若附带 Windows 安装包，可下载相应文件。若页面只有 GitHub 自动提供的 **Source code (zip)**，请下载 ZIP 并解压，在解压后的文件夹打开 PowerShell，然后运行：
+如果运行仓库最新代码遇到错误，可以尝试 [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases) 中**已发布的版本**。先阅读版本说明；若附带 Windows 安装包，可下载相应文件。若页面只有 GitHub 自动提供的 **Source code (zip)**，请下载 ZIP 并解压，在解压后的文件夹打开 PowerShell，然后运行：
 
 ```powershell
 .\run-all.ps1
 ```
 
-**Source code (zip) 不是预编译的 `.exe` 或安装程序。** 建议将发布版本放在**独立文件夹**，不要覆盖当前仓库。旧版本可能缺少最新修复；仍需 Windows、Python、MuMuPlayer、ADB/Frida，并遵守相同的支付安全注意事项。如果问题仍在，请参考[故障排查](docs/DETAILED-GUIDE.md)或[提交 Issue](https://github.com/hoangsvit/google-ai/issues)。
+**Source code (zip) 不是预编译的 `.exe` 或安装程序。** 建议将发布版本放在**独立文件夹**，不要覆盖当前仓库。旧版本可能缺少最新修复；仍需 Windows、Python、MuMuPlayer、ADB/Frida，并遵守相同的支付安全注意事项。如果问题仍在，请参考[故障排查](docs/DETAILED-GUIDE.md)或[提交 Issue](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues)。
 
 ## macOS — 安装和启动
 
@@ -108,8 +108,8 @@ macOS 需安装 **Git**、**Python 3.10+** 与 **Android SDK Platform-Tools (ADB
 在 **Terminal** 中执行：
 
 ```sh
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 adb devices
 sh run-macos.sh
 ```
@@ -121,8 +121,8 @@ sh run-macos.sh
 在 Ubuntu x86_64 上安装 Git、带有 `venv` 和 `pip` 的 Python 3.10 或更高版本，以及 Android SDK Platform-Tools。将 `adb` 加入 `PATH`，或用 `ADB_PATH` 指定可执行文件。用 USB 连接已取得 root 权限且装有 Google Play 商店和 Google One 的 Android 手机。打开 USB 调试，解锁手机并确认授权。ADB 应只显示一台状态为 `device` 的设备。
 
 ```sh
-git clone --branch main --single-branch https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone --branch main --single-branch https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 "${ADB_PATH:-adb}" devices
 sh run-linux.sh
 ```
@@ -175,7 +175,7 @@ sh run-linux.sh
 
 两个标签页都不保证符合资格、免费订阅或退款。一次性 Ultra 组合与 Pro 流程尚未在真实的 Windows、macOS、Linux 设备或线上 Google Play 上验证。
 
-在 **Settings** 中检查设备和优惠，在 **Ultra** / **Pro** 中查看并操作方案。**Ultra** 展开 **Legacy steps  +** 后的进度栏会突出显示正在运行的步骤，只有在你确认 Google Play 上的结果后才会显示 **Verified**。工具名称旁显示当前版本号或简短的提交 ID。可在 [GitHub 发布页面](https://github.com/hoangsvit/google-ai/releases) 对照版本号。顶部还会显示本地日期、时间和 UTC 偏移。底栏左侧有 **Debug**、**Run** 和 **Quit**。右侧的 **Support** 提供两个 Telegram 链接：**Announcements** 用于查看公告，**Group Chat** 用于加入交流群。
+在 **Settings** 中检查设备和优惠，在 **Ultra** / **Pro** 中查看并操作方案。**Ultra** 展开 **Legacy steps  +** 后的进度栏会突出显示正在运行的步骤，只有在你确认 Google Play 上的结果后才会显示 **Verified**。工具名称旁显示当前版本号或简短的提交 ID。可在 [GitHub 发布页面](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases) 对照版本号。顶部还会显示本地日期、时间和 UTC 偏移。底栏左侧有 **Debug**、**Run** 和 **Quit**。右侧的 **Support** 提供两个 Telegram 链接：**Announcements** 用于查看公告，**Group Chat** 用于加入交流群。
 
 在 **Ultra** 标签页，默认可在下拉框选择 `Ultra 30 TB · g1.ai.pro` 或 `Ultra 20 TB · g1.20tb.v2` 并点击 **Run this step** 执行一次性组合结账（参阅 [Ultra 组合结账说明](docs/ultra-bundle-checkout.md)）；如需旧版三步 Plan A，可展开 **Legacy steps  +**（第 1–3 步对应命令行和历史记录中的步骤 2–4）。**Check Device & Offers** 为可选操作。确认窗口会显示当前 Play 账号。如需指定其他账号，请使用 **Choose account**。工具会在打开付款页面前核对设备、当前 Play 账号和优惠。
 
@@ -220,7 +220,7 @@ Windows 命令行用于环境配置和诊断。旧版 Pro 直接付款命令已�
 
 ## 社区支持及相关项目
 
-安装或使用 A2Z Ai Toolkit 时遇到问题，可通过 [ePlus Telegram 支持/讨论帖](https://t.me/eplus_news/29) 与社区联系、交流排错经验。可复现的软件问题也可以[提交 GitHub Issue](https://github.com/hoangsvit/google-ai/issues)。**请勿公开密码、OTP/2FA 验证码、优惠或购买 token、未经脱敏的日志以及银行卡信息。** 此渠道是社区交流，不属于 Google 官方支持。
+安装或使用 A2Z Ai Toolkit 时遇到问题，可通过 [ePlus Telegram 支持/讨论帖](https://t.me/eplus_news/29) 与社区联系、交流排错经验。可复现的软件问题也可以[提交 GitHub Issue](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues)。**请勿公开密码、OTP/2FA 验证码、优惠或购买 token、未经脱敏的日志以及银行卡信息。** 此渠道是社区交流，不属于 Google 官方支持。
 
 **通过 Telegram Boost 支持项目：** 如果 A2Z Ai Toolkit 对您有帮助，且您拥有 Telegram Premium，欢迎使用已有的助力次数[为 @eplus_news 频道助力](https://t.me/eplus_news?boost)，帮助频道解锁更多社区功能。助力完全自愿，不影响工具的使用、功能或社区支持。
 

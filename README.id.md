@@ -1,6 +1,6 @@
 # A2Z Ai Toolkit — Bahasa Indonesia
 
-<!-- Source README.md git-blob: 973eb5257dd3f998d4d9bdb5734664c7d52b5c07 -->
+<!-- Source README.md git-blob: c90170a6b78d8571d1004f4b037e6a80370c0c39 -->
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Bahasa Indonesia** · [Filipino](README.fil.md) · [Русский](README.ru.md)
 
@@ -31,7 +31,7 @@ Setelah pembaruan selesai, jalankan kembali perintah untuk sistem operasi Anda.
 | --- | --- | --- |
 | `.\run-all.ps1` | `sh run-macos.sh` | `sh run-linux.sh` |
 
-Di **Settings**, cabang pengembangan dibandingkan dengan cabang dev di GitHub, sedangkan salinan Git lainnya dibandingkan dengan main. Untuk ZIP rilis bertag, aplikasi memeriksa rilis stabil terbaru. Ekstrak rilis baru ke folder terpisah untuk memperbarui instalasi ZIP. [GitHub Releases](https://github.com/hoangsvit/google-ai/releases)
+Di **Settings**, cabang pengembangan dibandingkan dengan cabang dev di GitHub, sedangkan salinan Git lainnya dibandingkan dengan main. Untuk ZIP rilis bertag, aplikasi memeriksa rilis stabil terbaru. Ekstrak rilis baru ke folder terpisah untuk memperbarui instalasi ZIP. [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases)
 
 ## 1. Penafian
 
@@ -75,8 +75,8 @@ MuMuPlayer tidak disertakan dan tidak diunduh otomatis. Unduh edisi Windows dari
 Buka PowerShell di folder instalasi:
 
 ```powershell
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 .\run-all.ps1
 ```
 
@@ -92,7 +92,7 @@ Status harus `device`, bukan `offline` atau `unauthorized`. Jika ADB belum di PA
 
 ### Alternatif rilis terdahulu
 
-Jika versi terbaru bermasalah, buka [GitHub Releases](https://github.com/hoangsvit/google-ai/releases), baca catatan rilis dan unduh paket Windows jika tersedia. Bila hanya tersedia Source code (zip), ekstrak dan jalankan `.\run-all.ps1` dari PowerShell di folder tersebut. ZIP sumber bukan installer atau `.exe` siap pakai. Gunakan folder terpisah untuk membandingkan dan kembali ke versi lama. Rilis lama mungkin belum memuat perbaikan; tetap perlu Windows, Python, MuMuPlayer, ADB/Frida dan tindakan pencegahan pembayaran. [Laporkan masalah](https://github.com/hoangsvit/google-ai/issues) jika berlanjut.
+Jika versi terbaru bermasalah, buka [GitHub Releases](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases), baca catatan rilis dan unduh paket Windows jika tersedia. Bila hanya tersedia Source code (zip), ekstrak dan jalankan `.\run-all.ps1` dari PowerShell di folder tersebut. ZIP sumber bukan installer atau `.exe` siap pakai. Gunakan folder terpisah untuk membandingkan dan kembali ke versi lama. Rilis lama mungkin belum memuat perbaikan; tetap perlu Windows, Python, MuMuPlayer, ADB/Frida dan tindakan pencegahan pembayaran. [Laporkan masalah](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues) jika berlanjut.
 
 ## macOS — Instal dan jalankan
 
@@ -101,8 +101,8 @@ Gunakan Terminal (zsh/bash), bukan PowerShell. Jangan jalankan `.ps1`, `.bat` at
 Diperlukan Git, Python 3.10+, ADB (misalnya `brew install android-platform-tools`) dan Android ber-root dengan Play Store serta Google One. MuMuPlayer Pro for Mac mendukung Apple Silicon; Intel memerlukan perangkat/emulator lain yang kompatibel.
 
 ```sh
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 adb devices
 sh run-macos.sh
 ```
@@ -114,8 +114,8 @@ Peluncur memasang Textual dan Frida 16.5.9 di `.venv`. Pilihan: `sh run-macos.sh
 Pada Ubuntu x86_64, instal Git, Python 3.10+ dengan venv/pip, serta Android SDK Platform-Tools. Letakkan adb di PATH atau tetapkan ADB_PATH. Hubungkan ponsel Android ber-root melalui USB dengan Play Store dan Google One. Aktifkan debugging USB, buka kunci ponsel, setujui izin; pastikan tepat satu perangkat berstatus device.
 
 ```sh
-git clone --branch main --single-branch https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone --branch main --single-branch https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 "${ADB_PATH:-adb}" devices
 sh run-linux.sh
 ```
@@ -180,7 +180,7 @@ Setiap langkah berbayar memiliki persetujuan terpisah. Konfirmasi manual di Goog
 
 Langkah 1 tidak memulai pembelian, tetapi persiapan dapat memasang/memperbaiki ADB/Frida dan mengubah emulator/jaringan. Langkah 0 adalah diagnostik/persiapan, bukan jaminan tanpa efek lokal.
 
-Baris Ultra menyoroti langkah berjalan; Verified muncul setelah konfirmasi. Kartu perangkat/akun diperbarui dari keluaran dan menyamarkan identitas akun. Di sebelah nama alat tertera versi rilis yang terpasang atau ID komit singkat. Bandingkan versi rilis dengan daftar [rilis di GitHub](https://github.com/hoangsvit/google-ai/releases). Bagian atas juga menampilkan tanggal dan waktu setempat beserta selisihnya dari UTC. Di kiri bawah terdapat **Debug**, **Run**, dan **Quit**. Di kanan bawah, **Support** menyediakan dua tautan Telegram: **Announcements** untuk pengumuman dan **Group Chat** untuk grup obrolan.
+Baris Ultra menyoroti langkah berjalan; Verified muncul setelah konfirmasi. Kartu perangkat/akun diperbarui dari keluaran dan menyamarkan identitas akun. Di sebelah nama alat tertera versi rilis yang terpasang atau ID komit singkat. Bandingkan versi rilis dengan daftar [rilis di GitHub](https://github.com/aznasim488-coder/a2z-ai-toolkit/releases). Bagian atas juga menampilkan tanggal dan waktu setempat beserta selisihnya dari UTC. Di kiri bawah terdapat **Debug**, **Run**, dan **Quit**. Di kanan bawah, **Support** menyediakan dua tautan Telegram: **Announcements** untuk pengumuman dan **Group Chat** untuk grup obrolan.
 
 Kartu Device menunjukkan versi Android, SDK, ABI CPU dan transport ADB; arahkan penunjuk untuk detail. Choose account menampilkan akun Android. Pilih profil yang dimaksud di Play Store dan Google One sebelum mencoba ulang; akun Play aktif diverifikasi terpisah.
 
@@ -215,7 +215,7 @@ Periksa biaya, mata uang, langganan dan perpanjangan di [Google Play Subscriptio
 
 ## Dukungan komunitas dan proyek terkait
 
-[Diskusi Telegram ePlus](https://t.me/eplus_news/29) untuk bantuan instalasi dan pemecahan masalah; [GitHub Issues](https://github.com/hoangsvit/google-ai/issues) untuk bug yang bisa direproduksi. Jangan pernah membagikan kata sandi, kode 2FA, token pembelian/penawaran, log tanpa penyamaran atau detail kartu. Komunitas bukan dukungan resmi Google.
+[Diskusi Telegram ePlus](https://t.me/eplus_news/29) untuk bantuan instalasi dan pemecahan masalah; [GitHub Issues](https://github.com/aznasim488-coder/a2z-ai-toolkit/issues) untuk bug yang bisa direproduksi. Jangan pernah membagikan kata sandi, kode 2FA, token pembelian/penawaran, log tanpa penyamaran atau detail kartu. Komunitas bukan dukungan resmi Google.
 
 Pengguna Telegram Premium dapat secara opsional [boost @eplus_news](https://t.me/eplus_news?boost) untuk membantu fitur komunitas; tidak memengaruhi akses atau dukungan toolkit.
 

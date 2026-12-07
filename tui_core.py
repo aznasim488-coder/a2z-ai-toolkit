@@ -29,7 +29,7 @@ class Stage:
 
 
 FRIDA_VERSION = "16.5.9"
-GITHUB_API = "https://api.github.com/repos/hoangsvit/google-ai"
+GITHUB_API = "https://api.github.com/repos/aznasim488-coder/a2z-ai-toolkit"
 COMMIT_ID = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 RELEASE_VERSION = re.compile(r"v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?")
 

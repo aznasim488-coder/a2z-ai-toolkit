@@ -47,8 +47,8 @@ Install Python 3.10+ and Android Platform-Tools first, and connect an authorized
 rooted Android device. Then clone the project in Terminal:
 
 ```sh
-git clone https://github.com/hoangsvit/google-ai.git
-cd google-ai
+git clone https://github.com/aznasim488-coder/a2z-ai-toolkit.git
+cd a2z-ai-toolkit
 adb devices  # Confirm your authorized Android device is connected
 sh run-macos.sh
 ```
