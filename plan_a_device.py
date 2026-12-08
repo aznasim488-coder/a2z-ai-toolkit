@@ -7,10 +7,13 @@ import tempfile
 import time
 from pathlib import Path
 
+from android_root import detect_root_mode, exec_with_root_mode
+
 PKG = "com.google.android.apps.subscriptions.red"
 VENDING = "com.android.vending"
 ADB = None
 SERIAL = None
+ROOT_MODE = None
 FRIDA_PROCESS = None
 
 ADB_CANDIDATES = [
@@ -39,9 +42,14 @@ def find_adb():
     sys.exit("ADB was not found. Install Android Platform-Tools and add them to PATH.")
 
 
-def sh(*args, timeout=60, check=False):
+def sh(*args, timeout=60, check=False, input_text=None):
     command = [ADB] + (["-s", SERIAL] if SERIAL else []) + list(args)
-    result = subprocess.run(command, capture_output=True, timeout=timeout)
+    io_kwargs = (
+        {"input": input_text.encode("utf-8")}
+        if input_text is not None
+        else {"stdin": subprocess.DEVNULL}
+    )
+    result = subprocess.run(command, capture_output=True, timeout=timeout, **io_kwargs)
     if check and result.returncode != 0:
         raise RuntimeError(result.stderr.decode("utf-8", "ignore")[:300])
     return result.stdout.decode("utf-8", "ignore").strip()
@@ -60,11 +68,12 @@ def warn(message):
 
 
 def pick_device():
-    global SERIAL
+    global SERIAL, ROOT_MODE
+    ROOT_MODE = None
     output = sh("devices")
     lines = [line for line in output.splitlines()[1:] if "\tdevice" in line]
     if not lines:
-        for port in ("16384", "7555", "16416", "62001", "21503"):
+        for port in ("16384", "7555", "16416", "62001", "21503", "5555"):
             try:
                 sh("connect", "127.0.0.1:%s" % port, timeout=10)
             except Exception:
@@ -81,31 +90,61 @@ def pick_device():
 
 
 def ensure_root():
-    def current_id():
-        try:
-            return sh("shell", "id", timeout=15)
-        except Exception:
-            return ""
-
-    uid = current_id()
-    if "uid=0" not in uid:
-        try:
-            sh("root", timeout=20)
-            time.sleep(2)
-            uid = current_id()
-        except Exception:
-            pass
-    if "uid=0" not in uid:
-        try:
-            uid = sh("shell", "su -c id", timeout=15)
-        except Exception:
-            uid = ""
-    if "uid=0" not in uid:
+    global ROOT_MODE
+    mode, msg = detect_root_mode(
+        sh,
+        adb_path=ADB,
+        serial=SERIAL,
+        try_adb_root=True,
+        sleep_fn=time.sleep,
+    )
+    if not mode:
         sys.exit("Android root access is unavailable. Enable root in MuMu settings and restart the emulator.")
+    ROOT_MODE = mode
+    if msg:
+        note(msg)
+
+
+def run_as_root(command, timeout=60, check=False):
+    global ROOT_MODE
+    if ROOT_MODE:
+        return exec_with_root_mode(
+            ROOT_MODE, command, sh, adb_path=ADB, serial=SERIAL, timeout=timeout, check=check,
+        )
+    if check:
+        try:
+            return exec_with_root_mode(
+                "su", command, sh, adb_path=ADB, serial=SERIAL, timeout=timeout, check=True,
+            )
+        except RuntimeError as su_err:
+            mode, _ = detect_root_mode(
+                sh, adb_path=ADB, serial=SERIAL, try_adb_root=False, sleep_fn=time.sleep,
+            )
+            if mode and mode != "su":
+                ROOT_MODE = mode
+                return exec_with_root_mode(
+                    mode, command, sh, adb_path=ADB, serial=SERIAL, timeout=timeout, check=True,
+                )
+            raise su_err
+    mode, _ = detect_root_mode(
+        sh, adb_path=ADB, serial=SERIAL, try_adb_root=False, sleep_fn=time.sleep,
+    )
+    chosen = mode or "su"
+    if mode:
+        ROOT_MODE = mode
+    return exec_with_root_mode(
+        chosen, command, sh, adb_path=ADB, serial=SERIAL, timeout=timeout, check=False,
+    )
 
 
 def kill_frida_processes():
-    sh("shell", "ps -A | grep frida | awk '{print $2}' | xargs -r kill -9")
+    cmd = "ps -A | grep frida | awk '{print $2}' | xargs -r kill -9"
+    sh("shell", cmd)
+    if ROOT_MODE not in (None, "direct"):
+        try:
+            run_as_root(cmd, timeout=15)
+        except Exception:
+            pass
 
 
 def stop_frida_server():
@@ -154,17 +193,24 @@ def ensure_frida_server(port=27042):
             target.write(source.read())
         sh("push", str(raw), remote, timeout=180, check=True)
         sh("shell", "chmod 755 %s" % remote, check=True)
-    command = [ADB] + (["-s", SERIAL] if SERIAL else []) + [
-        "shell", "%s -l 0.0.0.0:%d" % (remote, port),
-    ]
-    FRIDA_PROCESS = subprocess.Popen(
-        command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-    )
+    if ROOT_MODE == "direct" or "uid=0" in sh("shell", "id"):
+        command = [ADB] + (["-s", SERIAL] if SERIAL else []) + [
+            "shell", "%s -l 0.0.0.0:%d" % (remote, port),
+        ]
+        FRIDA_PROCESS = subprocess.Popen(
+            command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+    else:
+        FRIDA_PROCESS = None
+        run_as_root(
+            "nohup %s -D -l 0.0.0.0:%d </dev/null >/dev/null 2>&1 & sleep 1" % (remote, port),
+            timeout=15,
+        )
     for _ in range(30):
-        if ":%d" % port in sh("shell", "ss -ltnp | grep %d" % port):
+        if ":%d" % port in sh("shell", "ss -ltn | grep %d" % port):
             ok("frida-server %s is listening on port %d." % (version, port))
             return
-        if FRIDA_PROCESS.poll() is not None:
+        if FRIDA_PROCESS is not None and FRIDA_PROCESS.poll() is not None:
             break
         time.sleep(0.5)
     stop_frida_server()

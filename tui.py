@@ -25,7 +25,9 @@ from textual import on, work
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.screen import ModalScreen
-from textual.widgets import Button, Link, RichLog, Select, SelectionList, Static
+from textual.widgets import Button, Input, Link, RichLog, Select, SelectionList, Static
+
+from auth_service import AuthConfigError, AuthSession, SupabaseClientConfig, compute_hwid, load_client_config, login_with_hwid
 
 from offer_discovery import parse_step1, offer_details
 from tui_core import STAGES, Outcome, UpdateStatus, check_toolkit_update, toolkit_build, \
@@ -167,6 +169,81 @@ class Approval(ModalScreen[bool]):
     @on(Button.Pressed, "#approval_actions Button")
     def approve(self, event: Button.Pressed) -> None:
         self.dismiss(event.button.id == "approve")
+
+
+class OperatorLoginModal(ModalScreen[AuthSession | None]):
+    """Hardware-bound 1-User-1-PC sign-in modal when Supabase auth is configured."""
+
+    BINDINGS = [("escape", "quit_login", "Quit")]
+    CSS = """
+    OperatorLoginModal { align: center middle; background: #070d19 92%; }
+    #login_card {
+        width: 60; max-width: 94%; height: auto;
+        padding: 1 3; background: #10222f; border: round #3d6383;
+    }
+    #login_title { text-style: bold; color: #ebf5ff; margin-bottom: 1; }
+    #login_meta { color: #95c4dd; margin-bottom: 1; }
+    #login_error { color: #ff8e8e; height: auto; margin-bottom: 1; }
+    #login_card Input { margin-bottom: 1; }
+    #login_actions { height: 3; min-height: 3; align-horizontal: right; }
+    #login_actions Button { margin-left: 1; }
+    """
+
+    def __init__(self, config: SupabaseClientConfig | None, error_hint: str = "") -> None:
+        super().__init__()
+        self.auth_config = config
+        self.error_hint = error_hint
+        self.hwid = compute_hwid()
+
+    def compose(self) -> ComposeResult:
+        with Vertical(id="login_card"):
+            yield Static("A2Z Ai Toolkit · Operator Sign-In (1-PC Lock)", id="login_title")
+            yield Static(f"Workstation ID: {self.hwid[:12]}…", id="login_meta")
+            yield Static(self.error_hint, id="login_error")
+            yield Input(placeholder="Username", id="login_username")
+            yield Input(placeholder="Password", password=True, id="login_password")
+            with Horizontal(id="login_actions"):
+                yield Button("Quit", id="login_quit")
+                yield Button("Sign in", id="login_submit", variant="primary", disabled=self.auth_config is None)
+
+    def action_quit_login(self) -> None:
+        self.dismiss(None)
+
+    @on(Input.Submitted)
+    def _submitted(self) -> None:
+        self._attempt_login()
+
+    @on(Button.Pressed, "#login_actions Button")
+    def _button_pressed(self, event: Button.Pressed) -> None:
+        if event.button.id == "login_quit":
+            self.dismiss(None)
+        else:
+            self._attempt_login()
+
+    def _attempt_login(self) -> None:
+        if self.auth_config is None:
+            return
+        username = self.query_one("#login_username", Input).value.strip()
+        password = self.query_one("#login_password", Input).value
+        if not username or not password:
+            self.query_one("#login_error", Static).update("Enter both username and password")
+            return
+        self.query_one("#login_submit", Button).disabled = True
+        self.query_one("#login_error", Static).update("Verifying account & PC lock…")
+        self._verify_worker(username, password)
+
+    @work(thread=True, exclusive=True, group="tui-login")
+    def _verify_worker(self, username: str, password: str) -> None:
+        assert self.auth_config is not None
+        res = login_with_hwid(self.auth_config, username, password, hwid=self.hwid)
+        self.app.call_from_thread(self._login_done, res)
+
+    def _login_done(self, res) -> None:
+        self.query_one("#login_submit", Button).disabled = False
+        if res.ok and res.session is not None:
+            self.dismiss(res.session)
+        else:
+            self.query_one("#login_error", Static).update(res.message)
 
 
 class ProOfferReview(ModalScreen[list[str] | None]):
@@ -1233,6 +1310,25 @@ class GoogleAITUI(App[None]):
         elif self.initial_tab != "settings":
             self._show_group(self.initial_tab)
         self._update_run_mode()
+        self._operator_session: AuthSession | None = None
+        try:
+            auth_cfg = load_client_config(self.repo)
+        except AuthConfigError as exc:
+            self.push_screen(OperatorLoginModal(None, str(exc)), self._after_operator_login)
+            return
+        if auth_cfg is not None:
+            self.push_screen(OperatorLoginModal(auth_cfg), self._after_operator_login)
+            return
+        self._run_startup_probes()
+
+    def _after_operator_login(self, session: AuthSession | None) -> None:
+        if session is None:
+            self.exit()
+            return
+        self._operator_session = session
+        self._run_startup_probes()
+
+    def _run_startup_probes(self) -> None:
         if self.startup_probe:
             self._poll_connection(startup=True)
             if self.build.commit:

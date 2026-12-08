@@ -177,7 +177,7 @@ def connect_emulator(adb, *, quiet=False):
         step("Connecting to the emulator")
     devices = online_serials(adb)
     if not devices:
-        for port in ("16384", "7555", "16416", "21503", "62001"):
+        for port in ("16384", "7555", "16416", "21503", "62001", "5555"):
             try:
                 subprocess.run([adb, "connect", f"127.0.0.1:{port}"],
                                capture_output=True, text=True, errors="replace", timeout=10)

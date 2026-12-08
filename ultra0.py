@@ -137,13 +137,21 @@ def find_adb() -> str:
     sys.exit("❌ ADB not found. Install Android SDK platform-tools and add adb to PATH.")
 
 
+from android_root import detect_root_mode, exec_with_root_mode
+
 ADB = None
 SERIAL = None
+ROOT_MODE = None
 
 
-def sh(*args, timeout=60, check=False, binary=False):
+def sh(*args, timeout=60, check=False, binary=False, input_text=None):
     cmd = [ADB] + (["-s", SERIAL] if SERIAL else []) + list(args)
-    p = subprocess.run(cmd, capture_output=True, timeout=timeout)
+    io_kwargs = (
+        {"input": input_text.encode("utf-8")}
+        if input_text is not None
+        else {"stdin": subprocess.DEVNULL}
+    )
+    p = subprocess.run(cmd, capture_output=True, timeout=timeout, **io_kwargs)
     if check and p.returncode != 0:
         raise RuntimeError(p.stderr.decode("utf-8", "ignore")[:300])
     return p.stdout if binary else p.stdout.decode("utf-8", "ignore").strip()
@@ -168,12 +176,13 @@ def warn(msg):
 # ---------- Device selection ----------
 def pick_device(preferred=None):
     """Select exactly one online Android device; respect an explicit --serial."""
-    global SERIAL
+    global SERIAL, ROOT_MODE
+    ROOT_MODE = None
     out = sh("devices")
     lines = [l for l in out.splitlines()[1:] if "\tdevice" in l]
     if not lines:
         # When no device is online, probe common emulator ADB ports.
-        for port in ("16384", "7555", "16416", "62001", "21503"):
+        for port in ("16384", "7555", "16416", "62001", "21503", "5555"):
             try:
                 sh("connect", f"127.0.0.1:{port}", timeout=10)
             except Exception:
@@ -202,30 +211,52 @@ def pick_device(preferred=None):
 
 
 def ensure_root():
-    def _id():
-        try:
-            return sh("shell", "id", timeout=15)
-        except Exception:
-            return ""
+    global ROOT_MODE
+    mode, msg = detect_root_mode(
+        sh,
+        adb_path=ADB,
+        serial=SERIAL,
+        try_adb_root=True,
+        sleep_fn=time.sleep,
+    )
+    if not mode:
+        sys.exit("❌ Root is unavailable. Enable root in MuMu settings and restart, or verify adb root / su / vu.")
+    ROOT_MODE = mode
+    if msg:
+        note(msg)
 
-    uid = _id()
-    if "uid=0" not in uid:
-        # Some emulators support adb root without needing su.
+
+def run_as_root(command: str, timeout=60, check=False) -> str:
+    """Execute a privileged shell command via direct root, su, or vu."""
+    global ROOT_MODE
+    if ROOT_MODE:
+        return exec_with_root_mode(
+            ROOT_MODE, command, sh, adb_path=ADB, serial=SERIAL, timeout=timeout, check=check,
+        )
+    if check:
         try:
-            sh("root", timeout=20)
-            time.sleep(2)
-            uid = _id()
-            if "uid=0" in uid:
-                note("Successfully enabled adb root")
-        except Exception:
-            pass
-    if "uid=0" not in uid:
-        try:
-            uid = sh("shell", "su -c id", timeout=15)
-        except Exception:
-            uid = ""
-    if "uid=0" not in uid:
-        sys.exit("❌ Root is unavailable. Enable root in MuMu settings and restart, or run adb root manually.")
+            return exec_with_root_mode(
+                "su", command, sh, adb_path=ADB, serial=SERIAL, timeout=timeout, check=True,
+            )
+        except RuntimeError as su_err:
+            mode, _ = detect_root_mode(
+                sh, adb_path=ADB, serial=SERIAL, try_adb_root=False, sleep_fn=time.sleep,
+            )
+            if mode and mode != "su":
+                ROOT_MODE = mode
+                return exec_with_root_mode(
+                    mode, command, sh, adb_path=ADB, serial=SERIAL, timeout=timeout, check=True,
+                )
+            raise su_err
+    mode, _ = detect_root_mode(
+        sh, adb_path=ADB, serial=SERIAL, try_adb_root=False, sleep_fn=time.sleep,
+    )
+    chosen = mode or "su"
+    if mode:
+        ROOT_MODE = mode
+    return exec_with_root_mode(
+        chosen, command, sh, adb_path=ADB, serial=SERIAL, timeout=timeout, check=False,
+    )
 
 
 def ensure_frida_client():
@@ -278,7 +309,7 @@ def ensure_frida_server():
         if remaining:
             for pid in remaining.split():
                 if pid.isdigit():
-                    sh("shell", f"su -c 'kill {pid}'")
+                    run_as_root(f"kill {pid}", timeout=15)
             time.sleep(1)
         if sh("shell", "pidof frida-server || true").strip():
             raise RuntimeError("Cannot stop old Frida server; restart MuMu and retry")
@@ -298,12 +329,19 @@ def ensure_frida_server():
             output.write(response.read())
         with lzma.open(archive, "rb") as source, open(extracted, "wb") as output:
             output.write(source.read())
+        if ROOT_MODE not in (None, "direct"):
+            try:
+                run_as_root(f"rm -f {FRIDA_REMOTE}", timeout=10)
+            except Exception:
+                pass
         sh("push", str(extracted), FRIDA_REMOTE, timeout=180, check=True)
         sh("shell", f"chmod 755 {FRIDA_REMOTE}", check=True)
-    if "uid=0" in sh("shell", "id"):
+    if ROOT_MODE == "direct" or "uid=0" in sh("shell", "id"):
         sh("shell", f"nohup {FRIDA_REMOTE} -D >/dev/null 2>&1 &", timeout=15)
+    elif ROOT_MODE in ("vu_pipe", "vu_tty", "vu_interactive"):
+        run_as_root(f"nohup {FRIDA_REMOTE} -D </dev/null >/dev/null 2>&1 & sleep 1", timeout=15)
     else:
-        sh("shell", f"su -c 'nohup {FRIDA_REMOTE} -D >/dev/null 2>&1 &'", timeout=15)
+        run_as_root(f"nohup {FRIDA_REMOTE} -D </dev/null >/dev/null 2>&1 &", timeout=15)
     for _ in range(20):
         time.sleep(0.5)
         if sh("shell", "pidof frida-server || true").strip():
@@ -411,9 +449,8 @@ def ensure_module_apk(local_source=None, remote_path=MODULE_REMOTE):
         except RuntimeError:
             changed = False
         if not changed:
-            # Some authorized rooted devices use a non-root ADB shell.
-            changed = sh("shell", "su -c " + shlex.quote(command),
-                         timeout=15, check=True).strip() == "ok"
+            # Some authorized rooted devices use a non-root ADB shell (su or vu).
+            changed = run_as_root(command, timeout=15, check=True).strip() == "ok"
         if not changed:
             raise RuntimeError("Permission change not confirmed")
     except (OSError, RuntimeError, subprocess.TimeoutExpired):

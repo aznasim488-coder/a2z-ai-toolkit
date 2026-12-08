@@ -58,6 +58,7 @@ coverage/
 dist/
 build/
 *.egg-info/
+*.spec
 
 # Local development and editor settings
 .vscode/

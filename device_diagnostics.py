@@ -228,7 +228,7 @@ def inspect_connection(platform_name: str | None = None) -> ConnectionDiagnosis:
     if root is not None and root.returncode == 0:
         details.append(
             "ADB shell: root" if "uid=0(" in root.stdout
-            else "ADB shell: non-root (root may be available through su)"
+            else "ADB shell: non-root (root may be available through su or vu)"
         )
     if linux and (issue := linux_frida_compatibility_issue(adb, serial)):
         return ConnectionDiagnosis(

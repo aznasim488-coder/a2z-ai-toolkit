@@ -1,0 +1,1672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2Z Ai Toolkit</title>
+<style>
+  :root {
+    --bg: #0c0e12;
+    --surface: #13161c;
+    --surface-2: #191d25;
+    --surface-3: #212631;
+    --border: rgba(235, 240, 248, 0.08);
+    --border-strong: rgba(235, 240, 248, 0.16);
+    --text: #eef2f7;
+    --text-2: #9ba6b6;
+    --muted: #647082;
+    --accent: #38bdf8;
+    --ok: #34d399;
+    --warn: #f59e0b;
+    --danger: #f87171;
+    --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--text-2); text-decoration: none; transition: color 140ms var(--ease); }
+  a:hover { color: var(--text); text-decoration: underline; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  /* Buttons & Inputs */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease), opacity 140ms var(--ease), transform 90ms var(--ease);
+  }
+  .btn:hover:not(:disabled) { background: var(--surface-3); }
+  .btn:active:not(:disabled) { transform: scale(0.985); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn:disabled { opacity: 0.44; cursor: not-allowed; }
+  .btn-primary {
+    background: #eef2f7;
+    color: #0c0e12;
+    border-color: #eef2f7;
+  }
+  .btn-primary:hover:not(:disabled) { background: #ffffff; border-color: #ffffff; }
+  .btn-warn {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.36);
+    color: #fcd34d;
+  }
+  .btn-warn:hover:not(:disabled) { background: rgba(245, 158, 11, 0.22); }
+  .btn-danger {
+    background: rgba(248, 113, 113, 0.12);
+    border-color: rgba(248, 113, 113, 0.32);
+    color: #fca5a5;
+  }
+  .btn-danger:hover:not(:disabled) { background: rgba(248, 113, 113, 0.2); }
+  .btn-sm { height: 30px; padding: 0 12px; font-size: 12px; border-radius: 6px; }
+  .btn-xs { height: 28px; padding: 0 10px; font-size: 12px; border-radius: 6px; gap: 6px; }
+
+  input[type="text"], input[type="password"], input[type="date"], select {
+    height: 38px;
+    width: 100%;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    color-scheme: dark;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 140ms var(--ease);
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+
+  /* Login Gate */
+  #login_screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+  }
+  .login-split {
+    width: 100%;
+    max-width: 920px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    overflow: hidden;
+  }
+  .login-left {
+    padding: 40px;
+    background: #101318;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .login-brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .login-headline { font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; margin-top: 20px; }
+  .login-copy { color: var(--text-2); font-size: 13px; margin-top: 10px; max-width: 36ch; }
+  .hw-chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 16px;
+    display: grid;
+    gap: 10px;
+  }
+  .hw-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .hw-key { color: var(--muted); }
+  .hw-val { color: var(--text); }
+  .login-right { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+  .login-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .login-sub { color: var(--text-2); font-size: 13px; margin-bottom: 24px; }
+  .field { display: grid; gap: 6px; margin-bottom: 16px; }
+  .field label { color: var(--text-2); font-size: 13px; }
+  .alert {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(248, 113, 113, 0.32);
+    background: rgba(248, 113, 113, 0.08);
+    color: #fca5a5;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .alert.warn {
+    border-color: rgba(245, 158, 11, 0.32);
+    background: rgba(245, 158, 11, 0.08);
+    color: #fcd34d;
+  }
+  .alert.ok {
+    border-color: rgba(52, 211, 153, 0.32);
+    background: rgba(52, 211, 153, 0.08);
+    color: #6ee7b7;
+  }
+  .alert.show { display: block; }
+  .login-links {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* App Shell */
+  #app_screen {
+    display: none;
+    height: 100vh;
+    grid-template-columns: 256px 1fr;
+  }
+  #app_screen.active { display: grid; }
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .nav-group { display: grid; gap: 4px; margin-top: 20px; }
+  .nav-section-label { color: var(--muted); font-size: 12px; padding: 0 10px; margin-bottom: 4px; }
+  .nav-btn {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 120ms var(--ease), color 120ms var(--ease);
+  }
+  .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+  .nav-btn.active {
+    background: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text);
+  }
+  .nav-icon { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; flex-shrink: 0; }
+
+  .sidebar-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    display: grid;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .led {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--muted);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .led.ok { background: var(--ok); }
+  .led.warn { background: var(--warn); }
+  .led.err { background: var(--danger); }
+  @keyframes telemetry-fade {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  .led.running { background: var(--accent); animation: telemetry-fade 1.1s ease-in-out infinite; }
+
+  /* Main Area */
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .topbar {
+    height: 56px;
+    padding: 0 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .top-meta { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--text-2); }
+  .content-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 28px;
+    display: grid;
+    gap: 20px;
+    align-content: start;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .card-title { font-size: 15px; font-weight: 600; }
+  .card-desc { color: var(--text-2); font-size: 13px; margin-top: 2px; }
+
+  .identity-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .id-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .id-label { color: var(--muted); font-size: 12px; }
+  .id-val { font-size: 13px; font-weight: 500; margin-top: 2px; }
+
+  .tab-pane { display: none; gap: 20px; }
+  .tab-pane.active { display: grid; }
+
+  .action-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  /* Caution callout */
+  .caution-box {
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    background: rgba(245, 158, 11, 0.06);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #fde68a;
+  }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 12px;
+    padding: 0 12px 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Live Status & Debug */
+  .status-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .debug-box {
+    margin-top: 14px;
+    background: #090b0e;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-2);
+    white-space: pre-wrap;
+    display: none;
+  }
+  .debug-box.show { display: block; }
+
+  .footer-bar {
+    height: 40px;
+    padding: 0 28px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 11, 0.76);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 50;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 24px;
+    display: grid;
+    gap: 16px;
+  }
+  .modal-title { font-size: 16px; font-weight: 600; }
+  .modal-body {
+    color: var(--text-2);
+    font-size: 13px;
+    max-height: 52vh;
+    overflow-y: auto;
+    white-space: pre-wrap;
+  }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  /* Admin Panel */
+  .admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: grid;
+    gap: 4px;
+  }
+  .stat-label { color: var(--text-2); font-size: 12px; }
+  .stat-value {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .stat-meta { color: var(--muted); font-size: 12px; }
+  .admin-form-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1.05fr 1fr 1.2fr;
+    gap: 12px;
+    align-items: end;
+  }
+  .admin-form-grid .field { margin-bottom: 0; }
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .preset-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .role-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-left: 6px;
+  }
+  .row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  @media (max-width: 860px) {
+    .login-split { grid-template-columns: 1fr; }
+    .login-left { border-right: none; border-bottom: 1px solid var(--border); padding: 28px; }
+    .login-right { padding: 28px; }
+    #app_screen.active { grid-template-columns: 1fr; }
+    .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+    .identity-strip { grid-template-columns: 1fr; }
+    .admin-stats { grid-template-columns: repeat(2, 1fr); }
+    .admin-form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== OPERATOR LOGIN GATE (1 USER · 1 PC) ==================== -->
+<section id="login_screen">
+  <div class="login-split">
+    <div class="login-left">
+      <div>
+        <div class="login-brand">
+          <span class="brand-mark">A2Z</span>
+          <span style="font-weight:600;font-size:15px">A2Z Ai Toolkit</span>
+          <span id="login_version" class="mono" style="color:var(--muted);font-size:12px"></span>
+        </div>
+        <h1 class="login-headline">Android Google One &amp; Play offer diagnostics</h1>
+        <p class="login-copy">
+          Operator sign-in is bound to one workstation fingerprint. Verify every subscription amount and renewal date directly inside Google Play.
+        </p>
+      </div>
+
+      <div class="hw-chip">
+        <div class="hw-row">
+          <span class="hw-key">Security policy</span>
+          <span class="hw-val">1 account · 1 PC lock</span>
+        </div>
+        <div class="hw-row">
+          <span class="hw-key">Workstation ID (SHA-256)</span>
+          <span id="login_hwid" class="hw-val mono">computing…</span>
+        </div>
+        <div class="hw-row">
+          <span class="hw-key">Platform</span>
+          <span id="login_platform" class="hw-val mono"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-right">
+      <div class="login-title">Operator sign-in</div>
+      <div class="login-sub">Enter your assigned username and password to unlock this PC</div>
+
+      <div id="login_unconfigured" class="alert warn">
+        Supabase authentication is not configured yet. Add <code>supabase_url</code> and <code>supabase_anon_key</code> to <code>config.local.json</code> (see <code>docs/AUTH-AND-EXE.md</code>).
+      </div>
+      <div id="login_error" class="alert"></div>
+
+      <form id="login_form" onsubmit="submitLogin(event)">
+        <div class="field">
+          <label for="in_user">Username</label>
+          <input id="in_user" type="text" autocomplete="username" required placeholder="operator_01">
+        </div>
+        <div class="field">
+          <label for="in_pass">Password</label>
+          <input id="in_pass" type="password" autocomplete="current-password" required placeholder="••••••••">
+        </div>
+        <button id="login_btn" type="submit" class="btn btn-primary" style="width:100%;margin-top:6px">
+          Sign in &amp; verify PC lock
+        </button>
+      </form>
+
+      <div class="login-links">
+        <a href="https://t.me/Whoiam31" onclick="openExternal('https://t.me/Whoiam31', event); return false;">Admin</a>
+        <span>·</span>
+        <a href="https://t.me/a2zsurveys" onclick="openExternal('https://t.me/a2zsurveys', event); return false;">Announcements</a>
+        <span>·</span>
+        <a href="https://t.me/a2zgameschat" onclick="openExternal('https://t.me/a2zgameschat', event); return false;">Group Chat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== AUTHENTICATED WORKSTATION SHELL ==================== -->
+<section id="app_screen">
+  <aside class="sidebar">
+    <div>
+      <div class="login-brand" style="padding:0 8px">
+        <span class="brand-mark">A2Z</span>
+        <div>
+          <div style="font-weight:600;font-size:14px;line-height:1.2">A2Z Ai Toolkit</div>
+          <div id="app_version" class="mono" style="color:var(--muted);font-size:11px"></div>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-section-label">Workspace</div>
+        <button class="nav-btn active" data-tab="settings" onclick="switchTab('settings')">
+          <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings &amp; device
+        </button>
+        <button class="nav-btn" data-tab="pro" onclick="switchTab('pro')">
+          <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg>
+          Pro offers
+        </button>
+        <button class="nav-btn" data-tab="ultra" onclick="switchTab('ultra')">
+          <svg class="nav-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          Ultra plans
+        </button>
+        <button id="nav_admin_btn" class="nav-btn" data-tab="admin" onclick="switchTab('admin')" style="display:none">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          Admin panel
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span id="session_user" style="font-weight:600;color:var(--text)"></span>
+        <button class="btn btn-sm" style="height:24px;padding:0 8px" onclick="doLogout()">Sign out</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;color:var(--muted)">
+        <span>PC lock</span>
+        <span id="session_hwid" class="mono"></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;color:var(--muted)">
+        <span>Access</span>
+        <span id="session_exp" class="mono"></span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="top-meta">
+        <span style="display:inline-flex;align-items:center;gap:8px">
+          <span id="adb_led" class="led"></span>
+          <span id="adb_top_text" style="color:var(--text);font-weight:500">Checking ADB…</span>
+        </span>
+        <span id="update_badge" style="color:var(--muted);font-size:12px"></span>
+      </div>
+      <div class="top-meta">
+        <span id="local_clock" class="mono" style="font-size:12px"></span>
+        <a href="https://play.google.com/store/account/subscriptions" onclick="openExternal('https://play.google.com/store/account/subscriptions', event); return false;" style="color:var(--accent)">Play subscriptions</a>
+      </div>
+    </header>
+
+    <div class="content-scroll">
+      <!-- Device & Account Strip -->
+      <section id="identity_strip" class="identity-strip">
+        <div class="id-tile">
+          <div>
+            <div class="id-label">Android connection</div>
+            <div id="tile_device" class="id-val">Auto-detect</div>
+          </div>
+          <button id="btn_start_mumu" class="btn btn-sm" onclick="startMumu()" style="display:none">Start MuMu</button>
+        </div>
+        <div class="id-tile">
+          <div>
+            <div class="id-label">Google Play account</div>
+            <div id="tile_account" class="id-val mono">Not checked</div>
+          </div>
+        </div>
+        <button id="btn_choose_account" class="btn" onclick="openAccountPicker()">Choose account</button>
+      </section>
+
+      <!-- TAB 1: SETTINGS & READ-ONLY DIAGNOSTICS -->
+      <section id="pane_settings" class="tab-pane active">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Check device &amp; offers</div>
+              <div class="card-desc">Runs Step 1 read-only catalog inspection without opening Google Play checkout</div>
+            </div>
+            <span class="kbd">R</span>
+          </div>
+          <div class="action-bar">
+            <button id="btn_quickstart" class="btn btn-primary" onclick="runStep(1, false)">Check Device &amp; Offers</button>
+            <button id="btn_env" class="btn" onclick="runStep(0, false)">Environment (Step 0)</button>
+            <button id="btn_diagnose" class="btn" onclick="diagnoseAndroid()">Diagnose Android</button>
+            <button id="btn_reload_update" class="btn btn-sm" onclick="checkUpdates()">Check updates</button>
+          </div>
+        </div>
+
+        <div id="offers_card" class="card" style="display:none">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Observed monthly plans (first phase only)</div>
+              <div class="card-desc">Listed metadata does not confirm account eligibility or subscription activation</div>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Product ID</th><th>Period</th><th>First phase</th></tr>
+            </thead>
+            <tbody id="offers_tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: PRO OFFERS -->
+      <section id="pane_pro" class="tab-pane">
+        <div class="caution-box">
+          Google Play determines actual pricing and any temporary card verification hold. Review the official Android checkout sheet before tapping Subscribe.
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Scan and review Pro offers</div>
+              <div class="card-desc">Queries zero-price first-phase Pro trial candidates on the verified Play account</div>
+            </div>
+            <span id="pro_state_badge" class="mono" style="color:var(--text-2);font-size:12px">Pro · Ready</span>
+          </div>
+          <div class="action-bar">
+            <button id="btn_pro_scan" class="btn btn-primary" onclick="scanPro()">Run this step</button>
+            <select id="pro_filter" style="width:220px" onchange="renderProCandidates()">
+              <option value="all">All Offers</option>
+              <option value="exclude15">Exclude 15-Month Offer</option>
+              <option value="custom">Custom Selection</option>
+            </select>
+          </div>
+
+          <div id="pro_review_box" style="display:none;margin-top:18px;border-top:1px solid var(--border);padding-top:16px">
+            <div style="font-size:12px;color:var(--warn);margin-bottom:12px">
+              Community reports associate <code>g1.2tb.ai.15months_eft</code> with restricted access to advanced Antigravity models. Verify benefits directly with Google.
+            </div>
+            <table>
+              <thead>
+                <tr><th style="width:36px"></th><th>Product ID</th><th>Intro phase</th><th>Renewal phase</th></tr>
+              </thead>
+              <tbody id="pro_tbody"></tbody>
+            </table>
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+              <button class="btn" onclick="cancelProReview()">Cancel</button>
+              <button id="btn_pro_continue" class="btn btn-primary" onclick="confirmProLaunch()">Continue to approval</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ULTRA PLANS -->
+      <section id="pane_ultra" class="tab-pane">
+        <div class="caution-box">
+          Paid Ultra steps can charge the full monthly price today. Refunds are not guaranteed. Check the account, amount due today, and renewal date in Google Play before confirming.
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Ultra one-shot bundle</div>
+              <div class="card-desc">Scans eligible trials plus the selected Ultra plan for review before opening Google Play</div>
+            </div>
+            <span id="ultra_state_badge" class="mono" style="color:var(--text-2);font-size:12px">Ultra · Ready</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center">
+            <select id="ultra_product"></select>
+            <button id="btn_ultra_scan" class="btn btn-primary" onclick="scanUltra()">Run this step</button>
+          </div>
+
+          <div style="margin-top:16px">
+            <button class="btn btn-sm" onclick="toggleLegacyUltra()" id="btn_legacy_toggle">Legacy steps  +</button>
+          </div>
+
+          <div id="legacy_ultra_box" style="display:none;margin-top:16px;border-top:1px solid var(--border);padding-top:16px;gap:12px">
+            <div class="card-desc">Three-step Plan A workflow (each paid stage requires separate explicit approval)</div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center">
+              <select id="legacy_step_select">
+                <option value="2">Step 1 · Initial (30 GB + Gmail Add-on)</option>
+                <option value="3">Step 2 · Add Ultra (keep 30 GB + replace Add-on with Ultra)</option>
+                <option value="4">Step 3 · Strip base (remove 30 GB, keep Ultra)</option>
+              </select>
+              <button id="btn_legacy_run" class="btn" onclick="requestLegacyPaidStep()">Run selected step</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ADMIN PANEL (STRICTLY ADMIN-ONLY) -->
+      <section id="pane_admin" class="tab-pane">
+        <div id="admin_notice" class="alert" style="margin-bottom:0"></div>
+
+        <div class="admin-stats">
+          <div class="stat-card">
+            <div class="stat-label">Total accounts</div>
+            <div id="stat_total" class="stat-value">0</div>
+            <div class="stat-meta">Registered in Supabase</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active access</div>
+            <div id="stat_active" class="stat-value">0</div>
+            <div class="stat-meta">Unbanned &amp; within date</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">1-PC locked</div>
+            <div id="stat_locked" class="stat-value">0</div>
+            <div class="stat-meta">Bound to a workstation</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Banned or expired</div>
+            <div id="stat_blocked" class="stat-value">0</div>
+            <div class="stat-meta">Sign-in blocked</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Create new user</div>
+              <div class="card-desc">Assign credentials and an optional validation date. Standard accounts lock to the first PC used</div>
+            </div>
+          </div>
+          <form id="adm_create_form" onsubmit="submitAdminCreate(event)">
+            <div class="admin-form-grid">
+              <div class="field">
+                <label for="adm_new_user">Username</label>
+                <input id="adm_new_user" type="text" autocomplete="off" spellcheck="false" required placeholder="user_01">
+              </div>
+              <div class="field">
+                <label for="adm_new_pass">Password</label>
+                <input id="adm_new_pass" type="text" autocomplete="off" spellcheck="false" required placeholder="Min 6 characters">
+              </div>
+              <div class="field">
+                <label for="adm_new_date">Validation date</label>
+                <input id="adm_new_date" type="date">
+              </div>
+              <div class="field">
+                <label for="adm_new_notes">Note (optional)</label>
+                <input id="adm_new_notes" type="text" autocomplete="off" placeholder="Telegram or plan note">
+              </div>
+            </div>
+            <div class="preset-row">
+              <div class="preset-chips">
+                <span style="font-size:12px;color:var(--muted)">Quick date:</span>
+                <button type="button" class="btn btn-xs" onclick="setNewUserPreset(7)">+7 days</button>
+                <button type="button" class="btn btn-xs" onclick="setNewUserPreset(30)">+30 days</button>
+                <button type="button" class="btn btn-xs" onclick="setNewUserPreset(90)">+90 days</button>
+                <button type="button" class="btn btn-xs" onclick="setNewUserPreset(365)">+365 days</button>
+                <button type="button" class="btn btn-xs" onclick="setNewUserPreset(0)">Lifetime</button>
+              </div>
+              <button id="btn_adm_create" type="submit" class="btn btn-primary">Create user</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Manage users</div>
+              <div class="card-desc">Change validation dates anytime, ban or unban accounts, or reset 1-PC hardware locks</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <input id="adm_search" type="text" placeholder="Search users" style="width:196px;height:30px;font-size:12px" oninput="renderAdminUsers()">
+              <button id="btn_adm_refresh" class="btn btn-sm" onclick="loadAdminUsers(false)">Refresh</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Status</th>
+                  <th>PC lock</th>
+                  <th>Validation date</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adm_users_tbody">
+                <tr><td colspan="5" style="color:var(--muted);padding:16px 12px">Loading accounts…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE STATUS & TECHNICAL LOG -->
+      <section class="card">
+        <div class="status-grid">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span id="run_led" class="led"></span>
+            <span id="status_title" style="font-weight:600">Ready</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span id="status_elapsed" class="mono" style="color:var(--muted);font-size:12px"></span>
+            <button id="btn_stop" class="btn btn-sm btn-warn" onclick="stopActiveScan()" style="display:none">Stop check</button>
+            <button class="btn btn-sm" onclick="toggleDebug()"><span class="kbd">D</span> Technical log</button>
+          </div>
+        </div>
+        <div id="status_message" style="color:var(--text-2);font-size:13px">
+          Select Check Device &amp; Offers to inspect the connected Android instance without starting a purchase.
+        </div>
+        <pre id="debug_log" class="debug-box"></pre>
+      </section>
+    </div>
+
+    <footer class="footer-bar">
+      <div>
+        Admin: <a href="https://t.me/Whoiam31" onclick="openExternal('https://t.me/Whoiam31', event); return false;" style="color:var(--text)">@Whoiam31</a>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center">
+        <span>Support:</span>
+        <a href="https://t.me/a2zsurveys" onclick="openExternal('https://t.me/a2zsurveys', event); return false;">Announcements</a>
+        <a href="https://t.me/a2zgameschat" onclick="openExternal('https://t.me/a2zgameschat', event); return false;">Group Chat</a>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<!-- ==================== EXPLICIT APPROVAL / PICKER MODAL ==================== -->
+<div id="modal_backdrop" class="modal-backdrop">
+  <div class="modal">
+    <div id="modal_title" class="modal-title"></div>
+    <div id="modal_body" class="modal-body"></div>
+    <div id="modal_custom"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button id="modal_confirm_btn" class="btn btn-primary">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CSRF = "__CSRF_TOKEN__";
+let appState = null;
+let debugOpen = false;
+let proCandidates = [];
+let proSelectedSet = new Set();
+let adminUsers = [];
+let activeTab = "settings";
+
+function updateClock() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  const off = -now.getTimezoneOffset();
+  const sign = off >= 0 ? "+" : "-";
+  const hh = pad(Math.floor(Math.abs(off) / 60));
+  const mm = pad(Math.abs(off) % 60);
+  const el = document.getElementById("local_clock");
+  if (el) {
+    el.textContent = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} UTC${sign}${hh}:${mm}`;
+  }
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+async function api(path, body = {}) {
+  const res = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-A2Z-Token": CSRF },
+    body: JSON.stringify(body)
+  });
+  return res.json();
+}
+
+function esc(s) {
+  const d = document.createElement("div");
+  d.textContent = s == null ? "" : String(s);
+  return d.innerHTML;
+}
+
+async function openExternal(url, ev) {
+  if (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+  }
+  try {
+    const res = await api("/api/open_url", { url });
+    if (!res.ok && res.message) {
+      showModal("Could not open browser", res.message, "OK", null);
+    }
+  } catch (e) {}
+  return false;
+}
+
+function switchTab(name) {
+  if (name === "admin" && (!appState || !appState.is_admin)) {
+    name = "settings";
+  }
+  activeTab = name;
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "pane_" + name));
+  const strip = document.getElementById("identity_strip");
+  if (strip) strip.style.display = name === "admin" ? "none" : "";
+  if (name === "admin" && appState && appState.is_admin) {
+    loadAdminUsers(true);
+  }
+}
+
+function toggleDebug() {
+  debugOpen = !debugOpen;
+  document.getElementById("debug_log").classList.toggle("show", debugOpen);
+}
+
+function toggleLegacyUltra() {
+  const box = document.getElementById("legacy_ultra_box");
+  const open = box.style.display === "grid";
+  box.style.display = open ? "none" : "grid";
+  document.getElementById("btn_legacy_toggle").textContent = open ? "Legacy steps  +" : "Legacy steps  −";
+}
+
+function showModal(title, bodyText, confirmLabel, onConfirm, customHtml = "") {
+  document.getElementById("modal_title").textContent = title;
+  document.getElementById("modal_body").textContent = bodyText;
+  document.getElementById("modal_custom").innerHTML = customHtml;
+  const btn = document.getElementById("modal_confirm_btn");
+  btn.textContent = confirmLabel || "Confirm";
+  btn.onclick = () => { const fn = onConfirm; closeModal(); if (fn) fn(); };
+  document.getElementById("modal_backdrop").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("modal_backdrop").classList.remove("show");
+}
+
+async function submitLogin(ev) {
+  ev.preventDefault();
+  const errEl = document.getElementById("login_error");
+  errEl.classList.remove("show");
+  const btn = document.getElementById("login_btn");
+  btn.disabled = true;
+  btn.textContent = "Verifying account & PC lock…";
+  try {
+    const username = document.getElementById("in_user").value.trim();
+    const password = document.getElementById("in_pass").value;
+    const res = await api("/api/login", { username, password });
+    if (!res.ok) {
+      errEl.textContent = res.message || "Sign-in failed";
+      errEl.classList.add("show");
+      return;
+    }
+    document.getElementById("in_pass").value = "";
+    await pollState();
+  } catch (err) {
+    errEl.textContent = "Could not reach local A2Z Ai Toolkit process. Reopen A2Z-Ai-Toolkit.exe and try again.";
+    errEl.classList.add("show");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Sign in & verify PC lock";
+  }
+}
+
+async function doLogout() {
+  if (appState && appState.busy) return;
+  adminUsers = [];
+  hideAdminNotice();
+  if (activeTab === "admin") switchTab("settings");
+  await api("/api/logout");
+  await pollState();
+}
+
+async function pollState() {
+  try {
+    const s = await api("/api/state");
+    appState = s;
+    document.getElementById("login_version").textContent = s.version || "";
+    document.getElementById("app_version").textContent = s.version || "";
+    document.getElementById("login_hwid").textContent = (s.hwid_prefix || "") + "…";
+    document.getElementById("login_platform").textContent = s.platform_label || "";
+    document.getElementById("login_unconfigured").classList.toggle("show", !s.auth_configured);
+
+    if (!s.authenticated) {
+      adminUsers = [];
+      const adminNav = document.getElementById("nav_admin_btn");
+      if (adminNav) adminNav.style.display = "none";
+      if (activeTab === "admin") switchTab("settings");
+      document.getElementById("login_screen").style.display = "flex";
+      document.getElementById("app_screen").classList.remove("active");
+      return;
+    }
+
+    document.getElementById("login_screen").style.display = "none";
+    document.getElementById("app_screen").classList.add("active");
+
+    const isAdmin = !!s.is_admin;
+    const adminNav = document.getElementById("nav_admin_btn");
+    if (adminNav) adminNav.style.display = isAdmin ? "flex" : "none";
+    if (!isAdmin && activeTab === "admin") {
+      switchTab("settings");
+    }
+
+    document.getElementById("session_user").textContent = s.username || "";
+    document.getElementById("session_hwid").textContent = isAdmin ? "Any PC (Admin)" : ((s.hwid_prefix || "") + "…");
+    document.getElementById("session_exp").textContent = s.expires_at ? s.expires_at.slice(0, 10) : "Lifetime";
+
+    // Ultra products dropdown populate once
+    const ultraSel = document.getElementById("ultra_product");
+    if (!ultraSel.options.length && s.ultra_products) {
+      s.ultra_products.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.sku;
+        opt.textContent = item.label;
+        ultraSel.appendChild(opt);
+      });
+    }
+
+    // Connection LED & device/account cards
+    const adbLed = document.getElementById("adb_led");
+    adbLed.className = "led " + (s.adb_state === "connected" ? "ok" : (s.adb_state === "disconnected" ? "warn" : "err"));
+    document.getElementById("adb_top_text").textContent = s.device_label || "Checking ADB…";
+    document.getElementById("tile_device").textContent = s.device_label || "Auto-detect";
+    document.getElementById("tile_account").textContent = s.account_label || "Not checked";
+    document.getElementById("update_badge").textContent = s.update_message || "";
+
+    const showMumu = s.windows_mode && s.adb_state === "disconnected" && !s.busy;
+    document.getElementById("btn_start_mumu").style.display = showMumu ? "inline-flex" : "none";
+
+    // Lock ALL start controls while busy (Non-negotiable UX & safety rule)
+    const lockIds = [
+      "btn_quickstart", "btn_env", "btn_diagnose", "btn_reload_update",
+      "btn_choose_account", "btn_pro_scan", "pro_filter", "btn_pro_continue",
+      "ultra_product", "btn_ultra_scan", "legacy_step_select", "btn_legacy_run"
+    ];
+    lockIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.disabled = !!s.busy;
+    });
+
+    // Live status
+    const runLed = document.getElementById("run_led");
+    runLed.className = "led " + (s.busy ? "running" : (s.status_tone || "ok"));
+    document.getElementById("status_title").textContent = s.status_title || "Ready";
+    document.getElementById("status_message").textContent = s.status_message || "";
+    document.getElementById("status_elapsed").textContent = s.elapsed_text || "";
+    document.getElementById("pro_state_badge").textContent = "Pro · " + (s.pro_state || "Ready");
+    document.getElementById("ultra_state_badge").textContent = "Ultra · " + (s.ultra_state || "Ready");
+
+    // Stop button ONLY shown when stoppable read-only check/scan is active
+    const stopBtn = document.getElementById("btn_stop");
+    stopBtn.style.display = s.can_stop ? "inline-flex" : "none";
+    stopBtn.disabled = !s.can_stop;
+
+    // Debug log
+    document.getElementById("debug_log").textContent = (s.debug_lines || []).join("\n") || "No technical output recorded yet.";
+
+    // Step 1 offers table
+    const offersCard = document.getElementById("offers_card");
+    if (s.step1_offers && s.step1_offers.length) {
+      offersCard.style.display = "block";
+      document.getElementById("offers_tbody").innerHTML = s.step1_offers.map(o =>
+        `<tr><td class="mono">${esc(o.product)}</td><td class="mono">${esc(o.period)}</td><td>${esc(o.phase)}</td></tr>`
+      ).join("");
+    } else {
+      offersCard.style.display = "none";
+    }
+
+    // Pro scan candidates waiting for review
+    if (s.pro_review && JSON.stringify(s.pro_review) !== JSON.stringify(proCandidates)) {
+      proCandidates = s.pro_review;
+      document.getElementById("pro_filter").value = "all";
+      proSelectedSet = new Set(proCandidates.map(c => c.product));
+      renderProCandidates();
+    }
+    document.getElementById("pro_review_box").style.display = (s.pro_review && s.pro_review.length) ? "block" : "none";
+
+    // Ultra scan approval prompt if newly ready
+    if (s.ultra_review && !window._ultraModalOpenFor) {
+      window._ultraModalOpenFor = s.ultra_review.token;
+      showModal(
+        "Approve paid Google Play Ultra checkout",
+        s.ultra_review.summary + "\n\nGoogle Play can charge the full monthly price today. Review the account, amount due today, and renewal date on Android before confirming.",
+        "Open Google Play checkout",
+        async () => {
+          const tok = s.ultra_review.token;
+          const prod = s.ultra_review.product;
+          window._ultraModalOpenFor = null;
+          await api("/api/ultra_launch", { token: tok, product: prod });
+          await pollState();
+        }
+      );
+    } else if (!s.ultra_review) {
+      window._ultraModalOpenFor = null;
+    }
+  } catch (e) {
+    // Server closed or restarting
+  }
+}
+
+function renderProCandidates() {
+  const mode = document.getElementById("pro_filter").value;
+  if (mode === "all") {
+    proSelectedSet = new Set(proCandidates.map(c => c.product));
+  } else if (mode === "exclude15") {
+    proSelectedSet = new Set(proCandidates.filter(c => c.product !== "g1.2tb.ai.15months_eft").map(c => c.product));
+  }
+  const tbody = document.getElementById("pro_tbody");
+  tbody.innerHTML = proCandidates.map(c => {
+    const checked = proSelectedSet.has(c.product) ? "checked" : "";
+    const disabled = mode !== "custom" ? "disabled" : "";
+    return `<tr>
+      <td><input type="checkbox" ${checked} ${disabled} data-p="${esc(c.product)}" onchange="toggleProItem(this)"></td>
+      <td class="mono">${esc(c.product)}</td>
+      <td class="mono">${esc(c.intro || "$0 first phase")}</td>
+      <td class="mono">${esc(c.renewal || "See Google Play")}</td>
+    </tr>`;
+  }).join("");
+  const cont = document.getElementById("btn_pro_continue");
+  if (cont) cont.disabled = proSelectedSet.size === 0 || (appState && appState.busy);
+}
+
+function toggleProItem(cb) {
+  const p = cb.dataset.p;
+  if (cb.checked) proSelectedSet.add(p); else proSelectedSet.delete(p);
+  const cont = document.getElementById("btn_pro_continue");
+  if (cont) cont.disabled = proSelectedSet.size === 0;
+}
+
+async function cancelProReview() {
+  proCandidates = [];
+  await api("/api/pro_cancel");
+  await pollState();
+}
+
+function confirmProLaunch() {
+  const chosen = Array.from(proSelectedSet);
+  if (!chosen.length) return;
+  showModal(
+    "Confirm Android Pro checkout launch",
+    "Selected offers (" + chosen.length + "):\n• " + chosen.join("\n• ") +
+    "\n\nContinue opens Google Play on Android. It does not confirm eligibility or subscription activation. Review the actual charge, temporary card verification hold, and renewal terms before tapping Subscribe.",
+    "Open on Android",
+    async () => {
+      proCandidates = [];
+      await api("/api/pro_launch", { approved: chosen });
+      await pollState();
+    }
+  );
+}
+
+async function runStep(step, approved) {
+  const res = await api("/api/run_step", { step, approved });
+  if (!res.ok && res.message) {
+    showModal("Cannot start step", res.message, "OK", null);
+  }
+  await pollState();
+}
+
+function requestLegacyPaidStep() {
+  const step = parseInt(document.getElementById("legacy_step_select").value, 10);
+  const titles = {
+    2: "Step 1 · Initial (30 GB + Gmail Add-on)",
+    3: "Step 2 · Add Ultra (replace Gmail Add-on with Ultra)",
+    4: "Step 3 · Strip base (remove 30 GB, keep Ultra)"
+  };
+  showModal(
+    "Explicit approval required — " + (titles[step] || ("Step " + step)),
+    "This action can open a real Google Play purchase screen and charge money on the selected Play account.\n\n1. Confirm the active Google Play account and device match your selection.\n2. Review Due today, Upcoming charges, and renewal dates in Google Play.\n3. Active checkout launches cannot be force-stopped mid-transaction.",
+    "Approve & launch step",
+    () => runStep(step, true)
+  );
+}
+
+async function scanPro() {
+  const res = await api("/api/pro_scan");
+  if (!res.ok && res.message) showModal("Pro scan blocked", res.message, "OK", null);
+  await pollState();
+}
+
+async function scanUltra() {
+  const product = document.getElementById("ultra_product").value;
+  const res = await api("/api/ultra_scan", { product });
+  if (!res.ok && res.message) showModal("Ultra scan blocked", res.message, "OK", null);
+  await pollState();
+}
+
+async function diagnoseAndroid() {
+  await api("/api/diagnose");
+  await pollState();
+}
+
+async function startMumu() {
+  await api("/api/start_mumu");
+  await pollState();
+}
+
+async function checkUpdates() {
+  await api("/api/check_updates");
+  await pollState();
+}
+
+async function stopActiveScan() {
+  await api("/api/stop");
+  await pollState();
+}
+
+async function openAccountPicker() {
+  const res = await api("/api/list_accounts");
+  if (!res.ok) {
+    showModal("Choose Google Play account", res.message || "Could not read accounts from Android.", "OK", null);
+    return;
+  }
+  const accounts = res.accounts || [];
+  if (!accounts.length) {
+    showModal("No signed-in Google accounts found", "Open Google Play on Android, sign into your intended account, then retry.", "OK", null);
+    return;
+  }
+  const opts = accounts.map((a, idx) => `<option value="${idx}">${esc(a.masked)}</option>`).join("");
+  showModal(
+    "Select Google Play account",
+    "Bind paid steps and scans to a specific Google Play account on the connected Android device:",
+    "Select account",
+    async () => {
+      const sel = document.getElementById("modal_acc_select");
+      if (sel) {
+        await api("/api/select_account", { index: parseInt(sel.value, 10) });
+        await pollState();
+      }
+    },
+    `<div style="margin-top:8px"><select id="modal_acc_select">${opts}</select></div>`
+  );
+}
+
+/* ==================== IN-APP ADMIN PANEL (ADMIN-ONLY) ==================== */
+
+function datePlusDays(days, baseDateStr = "") {
+  if (!days || days <= 0) return "";
+  let d = new Date();
+  if (baseDateStr && /^\d{4}-\d{2}-\d{2}$/.test(baseDateStr)) {
+    const parts = baseDateStr.split("-").map(Number);
+    const parsed = new Date(parts[0], parts[1] - 1, parts[2]);
+    if (!isNaN(parsed.getTime()) && parsed > d) {
+      d = parsed;
+    }
+  }
+  d.setDate(d.getDate() + days);
+  const pad = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function setNewUserPreset(days) {
+  const el = document.getElementById("adm_new_date");
+  if (el) el.value = datePlusDays(days);
+}
+
+function setModalDatePreset(days) {
+  const el = document.getElementById("modal_val_date");
+  if (el) el.value = datePlusDays(days);
+}
+
+function extendModalDate(days) {
+  const el = document.getElementById("modal_val_date");
+  if (el) el.value = datePlusDays(days, el.value);
+}
+
+function showAdminNotice(message, tone = "ok") {
+  const el = document.getElementById("admin_notice");
+  if (!el) return;
+  el.className = "alert show" + (tone === "ok" ? " ok" : (tone === "warn" ? " warn" : ""));
+  el.textContent = message;
+}
+
+function hideAdminNotice() {
+  const el = document.getElementById("admin_notice");
+  if (el) {
+    el.className = "alert";
+    el.textContent = "";
+  }
+}
+
+function formatAdminError(rawMsg) {
+  const msg = String(rawMsg || "Admin request failed.");
+  if (msg.includes("a2z_panel_") || msg.includes("PGRST202") || msg.includes("404")) {
+    return "Database update needed: paste and Run the updated supabase/setup.sql once in your Supabase SQL Editor to enable the in-app Admin Panel.";
+  }
+  return msg;
+}
+
+async function loadAdminUsers(quiet = false) {
+  if (!appState || !appState.is_admin) return;
+  const btn = document.getElementById("btn_adm_refresh");
+  if (btn) btn.disabled = true;
+  try {
+    const res = await api("/api/admin/list");
+    if (!res.ok) {
+      showAdminNotice(formatAdminError(res.message), "warn");
+      return;
+    }
+    adminUsers = Array.isArray(res.users) ? res.users : [];
+    const total = adminUsers.length;
+    const activeCount = adminUsers.filter(u => u.is_active && !u.expired).length;
+    const lockedCount = adminUsers.filter(u => !u.is_admin && u.hwid_bound).length;
+    const blockedCount = adminUsers.filter(u => !u.is_active || u.expired).length;
+
+    document.getElementById("stat_total").textContent = String(total);
+    document.getElementById("stat_active").textContent = String(activeCount);
+    document.getElementById("stat_locked").textContent = String(lockedCount);
+    document.getElementById("stat_blocked").textContent = String(blockedCount);
+
+    renderAdminUsers();
+    if (!quiet) hideAdminNotice();
+  } catch (e) {
+    showAdminNotice("Could not load user accounts from Supabase.", "err");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function renderAdminUsers() {
+  const tbody = document.getElementById("adm_users_tbody");
+  if (!tbody) return;
+  const q = (document.getElementById("adm_search")?.value || "").trim().toLowerCase();
+  const selfName = (appState && appState.username ? String(appState.username) : "").toLowerCase();
+
+  const rows = adminUsers
+    .map((u, idx) => ({ u, idx }))
+    .filter(({ u }) => {
+      if (!q) return true;
+      return String(u.username || "").toLowerCase().includes(q) ||
+             String(u.notes || "").toLowerCase().includes(q) ||
+             String(u.hwid_prefix || "").toLowerCase().includes(q);
+    });
+
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);padding:16px 12px">${q ? "No matching users found" : "No users created yet"}</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(({ u, idx }) => {
+    const isSelf = String(u.username || "").toLowerCase() === selfName;
+    const expDate = u.expires_at ? String(u.expires_at).slice(0, 10) : "";
+
+    let statusDot = "ok";
+    let statusLabel = "Active";
+    if (!u.is_active) {
+      statusDot = "err";
+      statusLabel = "Banned";
+    } else if (u.expired) {
+      statusDot = "warn";
+      statusLabel = "Expired";
+    }
+
+    let lockHtml = `<span style="color:var(--muted)">Unbound</span>`;
+    if (u.is_admin) {
+      lockHtml = `<span class="mono" style="color:var(--accent)">Any PC</span>`;
+    } else if (u.hwid_bound && u.hwid_prefix) {
+      lockHtml = `<span class="mono" title="${esc(u.bound_device_label || '')}">${esc(u.hwid_prefix)}…</span>`;
+    }
+
+    const valHtml = expDate
+      ? `<span class="mono" style="${u.expired ? 'color:var(--warn)' : ''}">${esc(expDate)}</span>`
+      : `<span class="mono" style="color:var(--text-2)">Lifetime</span>`;
+
+    const dateBtnLabel = expDate ? "Change date" : "Set date";
+    const banBtn = u.is_active
+      ? `<button class="btn btn-xs btn-warn" ${isSelf ? "disabled" : ""} onclick="toggleAdminUserBan(${idx})">Ban</button>`
+      : `<button class="btn btn-xs" onclick="toggleAdminUserBan(${idx})">Unban</button>`;
+    const resetDisabled = (u.is_admin || !u.hwid_bound) ? "disabled" : "";
+    const delDisabled = isSelf ? "disabled" : "";
+    const roleTag = u.is_admin ? `<span class="role-tag">admin</span>` : "";
+    const noteLine = u.notes ? `<div style="color:var(--muted);font-size:11px;margin-top:2px">${esc(u.notes)}</div>` : "";
+
+    return `<tr>
+      <td>
+        <div style="font-weight:500">${esc(u.username)}${roleTag}</div>
+        ${noteLine}
+      </td>
+      <td><span class="status-pill"><span class="led ${statusDot}"></span>${statusLabel}</span></td>
+      <td>${lockHtml}</td>
+      <td>${valHtml}</td>
+      <td>
+        <div class="row-actions">
+          <button class="btn btn-xs" onclick="openAdminDateModal(${idx})">${dateBtnLabel}</button>
+          ${banBtn}
+          <button class="btn btn-xs" ${resetDisabled} onclick="resetAdminUserHwid(${idx})">Reset PC</button>
+          <button class="btn btn-xs" onclick="openAdminPasswordModal(${idx})">Password</button>
+          <button class="btn btn-xs btn-danger" ${delDisabled} onclick="confirmAdminDelete(${idx})">Delete</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+async function submitAdminCreate(ev) {
+  ev.preventDefault();
+  const userEl = document.getElementById("adm_new_user");
+  const passEl = document.getElementById("adm_new_pass");
+  const dateEl = document.getElementById("adm_new_date");
+  const notesEl = document.getElementById("adm_new_notes");
+  const btn = document.getElementById("btn_adm_create");
+
+  const username = (userEl?.value || "").trim();
+  const password = passEl?.value || "";
+  const validationDate = (dateEl?.value || "").trim();
+  const notes = (notesEl?.value || "").trim();
+
+  if (!username || password.length < 6) {
+    showAdminNotice("Username is required and password must be at least 6 characters.", "warn");
+    return;
+  }
+
+  btn.disabled = true;
+  try {
+    const res = await api("/api/admin/create", {
+      username,
+      password,
+      validation_date: validationDate || null,
+      notes
+    });
+    if (!res.ok) {
+      showAdminNotice(formatAdminError(res.message), "err");
+      return;
+    }
+    userEl.value = "";
+    passEl.value = "";
+    notesEl.value = "";
+    showAdminNotice(
+      `Created user '${username}' (${validationDate ? ("valid until " + validationDate) : "Lifetime access"}).`,
+      "ok"
+    );
+    await loadAdminUsers(true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function openAdminDateModal(idx) {
+  const u = adminUsers[idx];
+  if (!u) return;
+  const current = u.expires_at ? String(u.expires_at).slice(0, 10) : "";
+  const title = (current ? "Change validation date — " : "Set validation date — ") + u.username;
+  const desc = current
+    ? `Current validation date: ${current} (23:59:59 UTC). Select a new date below or clear to grant Lifetime access.`
+    : "Current access: Lifetime. Choose a validation end date below or keep Lifetime.";
+
+  const html = `
+    <div style="display:grid;gap:12px;margin-top:4px">
+      <div class="field" style="margin-bottom:0">
+        <label for="modal_val_date">Validation end date (YYYY-MM-DD, or empty for Lifetime)</label>
+        <input id="modal_val_date" type="date" value="${esc(current)}">
+      </div>
+      <div class="preset-chips">
+        <button type="button" class="btn btn-xs" onclick="setModalDatePreset(7)">Today +7d</button>
+        <button type="button" class="btn btn-xs" onclick="setModalDatePreset(30)">Today +30d</button>
+        <button type="button" class="btn btn-xs" onclick="setModalDatePreset(90)">Today +90d</button>
+        <button type="button" class="btn btn-xs" onclick="setModalDatePreset(365)">Today +365d</button>
+        ${current ? `<button type="button" class="btn btn-xs" onclick="extendModalDate(30)">Extend +30d</button>` : ""}
+        <button type="button" class="btn btn-xs" onclick="setModalDatePreset(0)">Lifetime</button>
+      </div>
+    </div>`;
+
+  showModal(title, desc, "Save validation date", async () => {
+    const val = (document.getElementById("modal_val_date")?.value || "").trim();
+    const res = await api("/api/admin/set_validation_date", {
+      username: u.username,
+      validation_date: val || null
+    });
+    if (!res.ok) {
+      showAdminNotice(formatAdminError(res.message), "err");
+      return;
+    }
+    showAdminNotice(
+      `Updated validation date for '${u.username}' to ${val ? val : "Lifetime"}.`,
+      "ok"
+    );
+    await loadAdminUsers(true);
+    await pollState();
+  }, html);
+}
+
+async function toggleAdminUserBan(idx) {
+  const u = adminUsers[idx];
+  if (!u) return;
+  const nextActive = !u.is_active;
+  if (!nextActive) {
+    showModal(
+      "Ban user — " + u.username,
+      "Banning immediately blocks sign-in and revokes any active session for this account. You can unban the user anytime from the Admin panel.",
+      "Ban user",
+      async () => {
+        const res = await api("/api/admin/set_active", { username: u.username, active: false });
+        if (!res.ok) {
+          showAdminNotice(formatAdminError(res.message), "err");
+          return;
+        }
+        showAdminNotice(`Banned '${u.username}' and revoked active session.`, "warn");
+        await loadAdminUsers(true);
+      }
+    );
+    return;
+  }
+  const res = await api("/api/admin/set_active", { username: u.username, active: true });
+  if (!res.ok) {
+    showAdminNotice(formatAdminError(res.message), "err");
+    return;
+  }
+  showAdminNotice(`Unbanned '${u.username}'. Account can sign in again.`, "ok");
+  await loadAdminUsers(true);
+}
+
+async function resetAdminUserHwid(idx) {
+  const u = adminUsers[idx];
+  if (!u || u.is_admin) return;
+  const res = await api("/api/admin/reset_hwid", { username: u.username });
+  if (!res.ok) {
+    showAdminNotice(formatAdminError(res.message), "err");
+    return;
+  }
+  showAdminNotice(`Reset 1-PC lock for '${u.username}'. Their next sign-in will lock to the new PC.`, "ok");
+  await loadAdminUsers(true);
+}
+
+function openAdminPasswordModal(idx) {
+  const u = adminUsers[idx];
+  if (!u) return;
+  const html = `
+    <div class="field" style="margin-bottom:0;margin-top:4px">
+      <label for="modal_new_pass">New password (minimum 6 characters)</label>
+      <input id="modal_new_pass" type="text" autocomplete="off" spellcheck="false" placeholder="Enter new password">
+    </div>`;
+  showModal(
+    "Change password — " + u.username,
+    "Updating the password also signs out any active session on this account.",
+    "Update password",
+    async () => {
+      const nextPass = document.getElementById("modal_new_pass")?.value || "";
+      if (nextPass.length < 6) {
+        showAdminNotice("Password must be at least 6 characters.", "warn");
+        return;
+      }
+      const res = await api("/api/admin/set_password", { username: u.username, password: nextPass });
+      if (!res.ok) {
+        showAdminNotice(formatAdminError(res.message), "err");
+        return;
+      }
+      showAdminNotice(`Updated password for '${u.username}'.`, "ok");
+      await loadAdminUsers(true);
+    },
+    html
+  );
+}
+
+function confirmAdminDelete(idx) {
+  const u = adminUsers[idx];
+  if (!u) return;
+  showModal(
+    "Delete user — " + u.username,
+    "This permanently deletes the account from Supabase. Use Ban instead if you only want to suspend access temporarily.",
+    "Delete permanently",
+    async () => {
+      const res = await api("/api/admin/delete", { username: u.username });
+      if (!res.ok) {
+        showAdminNotice(formatAdminError(res.message), "err");
+        return;
+      }
+      showAdminNotice(`Deleted user '${u.username}'.`, "ok");
+      await loadAdminUsers(true);
+    }
+  );
+}
+
+setNewUserPreset(30);
+
+document.addEventListener("keydown", ev => {
+  if (!appState || !appState.authenticated) return;
+  if (ev.target && ["INPUT", "SELECT", "TEXTAREA"].includes(ev.target.tagName)) return;
+  if (ev.key === "d" || ev.key === "D") { ev.preventDefault(); toggleDebug(); }
+  else if ((ev.key === "r" || ev.key === "R") && !appState.busy) { ev.preventDefault(); runStep(1, false); }
+});
+
+window.addEventListener("pagehide", () => {
+  try {
+    fetch("/api/window_closed", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-A2Z-Token": CSRF },
+      body: "{}",
+      keepalive: true
+    });
+  } catch (e) {}
+});
+
+setInterval(pollState, 1200);
+pollState();
+</script>
+</body>
+</html>

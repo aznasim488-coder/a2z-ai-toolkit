@@ -38,6 +38,7 @@ param(
     [switch]$SetupOnly,
     [switch]$ListOnly,
     [switch]$Tui,
+    [switch]$Desktop,
     [switch]$Cli,
     [switch]$ManageAndroidAccounts,
     [switch]$Help
@@ -223,6 +224,18 @@ if ($PSBoundParameters.ContainsKey("StartStep") -and -not $AllStages) {
 # -AllStages is a dashboard sequence option; direct CLI is diagnostic-only.
 if ($Tui -and $Cli) {
     Stop-Workflow "Choose -Tui or -Cli, not both."
+}
+if ($Desktop) {
+    if ($Tui -or $Cli) {
+        Stop-Workflow "Choose -Desktop, -Tui, or -Cli, not more than one."
+    }
+    if (-not (Get-Command python -ErrorAction SilentlyContinue)) {
+        Write-Error "Python is required for the desktop interface."
+        exit 1
+    }
+    $pythonPath = (Get-Command python -ErrorAction Stop).Source
+    & $pythonPath (Join-Path $PSScriptRoot "desktop_ui.py")
+    exit $LASTEXITCODE
 }
 if (($StartMumu -or $PSBoundParameters.ContainsKey("MumuInstance")) -and ($Tui -or $NoStartMumu -or $Serial)) {
     Stop-Workflow "Choose either MuMu startup or an explicit serial; do not combine startup with -Tui or -NoStartMumu."

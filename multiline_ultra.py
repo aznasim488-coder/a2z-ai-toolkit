@@ -553,9 +553,20 @@ def query_library_purchases(device, expected_account=""):
     import sqlite3
 
     remote = f"/data/local/tmp/eplus-plan-a-{uuid4().hex}.db"
+    copied_via_root = False
     try:
-        device.sh("shell", f"umask 077; cp /data/data/com.android.vending/databases/library.db {remote}",
-                  check=True)
+        try:
+            device.sh("shell", f"umask 077; cp /data/data/com.android.vending/databases/library.db {remote}",
+                      check=True)
+        except RuntimeError:
+            if not hasattr(device, "run_as_root"):
+                raise
+            copied_via_root = True
+            device.run_as_root(
+                f"umask 077; cp /data/data/com.android.vending/databases/library.db {remote} "
+                f"&& chown 2000:2000 {remote} && chmod 600 {remote}",
+                check=True,
+            )
         with tempfile.TemporaryDirectory(prefix="eplus-plan-a-play-") as directory:
             local = Path(directory) / "library.db"
             device.sh("pull", remote, str(local), check=True)
@@ -576,6 +587,11 @@ def query_library_purchases(device, expected_account=""):
             device.sh("shell", "rm", "-f", remote, timeout=10)
         except (OSError, RuntimeError):
             pass
+        if copied_via_root and hasattr(device, "run_as_root"):
+            try:
+                device.run_as_root(f"rm -f {remote}", timeout=10)
+            except (OSError, RuntimeError):
+                pass
     rows = [library_row_to_purchase(raw) for (raw,) in raw_rows]
     return [row for row in rows if row]
 
@@ -725,6 +741,7 @@ class FridaBridge:
         ultra0.ADB = self.device.ADB = adb
         ultra0.SERIAL = self.device.SERIAL = self.expected_device
         ultra0.ensure_root()
+        self.device.ROOT_MODE = ultra0.ROOT_MODE
         print("Checking the active Google Play account.", flush=True)
         try:
             active = ultra0.current_play_account(restart=True)
